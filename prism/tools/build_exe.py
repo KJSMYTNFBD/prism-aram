@@ -113,6 +113,11 @@ def version() -> str:
 
 
 def main() -> int:
+    for st in (sys.stdout, sys.stderr):      # GitHub 的 Windows 主機預設 cp1252，印中文會當掉
+        try:
+            st.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-zip", action="store_true")
     a = ap.parse_args()
