@@ -1,0 +1,42 @@
+# 只收稜鏡相關的原始碼與設計稿；第三方程式、遊戲截圖參考、個人資料都不進版本控制。
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/LICENSE
+!/prism/
+!/design/
+!/lol-discord-presence/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 個人資料：設定、log、debug 截圖、下載的資料、海克斯紀錄
+/prism/userdata/
+/lol-discord-presence/config.json
+/lol-discord-presence/data/
+/lol-discord-presence/debug/
+/lol-discord-presence/*.log
+/lol-discord-presence/augments_state.json
+/lol-discord-presence/startup-old.vbs.disabled
+
+# 其他遊戲的介面截圖（版權屬於各遊戲，只留在本機當參考）
+/prism/design/二遊介面參考/
+
+# 第三方的測試截圖（aramgg_client 測試資料、bilibili 影片截圖）：沒有轉發授權，只留在本機
+/lol-discord-presence/tests/fixtures/full-three-cards.png
+/lol-discord-presence/tests/fixtures/hover-tooltip-card-frames.png
+/lol-discord-presence/tests/fixtures/no-match-title-activity.png
+/lol-discord-presence/tests/fixtures/partial-one-card.png
+/lol-discord-presence/tests/fixtures/pbe-*.jpg
+
+# 設計稿成品（內含舊的 ARAMGG 統計與勝率）、資料快照：只留在本機；建置只需要 _template*.html 與 _*_variants.css
+/design/稜鏡 介面設計 *.html
+/design/assets/quinn.json
+
+# 打包輸出
+/prism/build/
+/prism/dist*/

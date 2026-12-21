@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>稜鏡 風格工作台</title>
+<!-- 開發用：一次看同一個風格的主視窗（對局／英雄）和遊戲浮層（選海克斯／對局中）。
+     dev.html?theme=p5r&b=47816
+     本頁所在的伺服器要用 --mock offers 開；b= 是另一個用 --mock ingame 開的伺服器 port（小浮窗用）。 -->
+<style>
+body{margin:0;background:#2b2b2b;font:12px system-ui;color:#ccc}
+.wrap{display:flex;gap:12px;padding:12px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+iframe{border:0;display:block;background:#000}
+.win{width:420px;height:760px}
+.ov{width:1280px;height:800px;transform:scale(.6);transform-origin:0 0}
+.ovbox{width:768px;height:480px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe class="win" id="w1"></iframe>
+  <iframe class="win" id="w2"></iframe>
+  <div class="col">
+    <div class="ovbox"><iframe class="ov" id="o1"></iframe></div>
+    <div class="ovbox"><iframe class="ov" id="o2"></iframe></div>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), t = q.get("theme") || "z2", b = q.get("b");
+w1.src = `main.html?theme=${t}`;
+w2.src = `main.html?theme=${t}&page=guide`;
+o1.src = `overlay.html?theme=${t}&demo=1`;
+o2.src = b ? `http://127.0.0.1:${b}/overlay.html?theme=${t}&demo=1` : "about:blank";
+</script>
+</body>
+</html>

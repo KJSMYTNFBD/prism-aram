@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>稜鏡</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="tm.css">
+<link rel="stylesheet" href="rs.css">
+<!--THEME-ASSETS-->
+</head>
+<body class="app" data-dir="__THEME__">
+<div class="shell prod">
+  <header class="top">
+    <div class="mark" aria-hidden="true"></div>
+    <span class="brand">稜鏡</span>
+    <span class="patch num" id="patch">—</span>
+    <span class="sp"></span>
+    <button class="ibtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="介面風格">
+      <span class="dots" id="themeDots"></span><span id="themeName">風格</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 6 4 4 4-4"/></svg>
+    </button>
+    <button class="ibtn sq" id="setBtn" aria-haspopup="true" aria-expanded="false" aria-controls="setMenu" title="設定">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="2.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+    </button>
+  </header>
+
+  <div class="strip">
+    <div class="seg" role="tablist">
+      <button role="tab" data-page="game" aria-selected="true">對局</button>
+      <button role="tab" data-page="guide" aria-selected="false">英雄</button>
+      <button role="tab" data-page="codex" aria-selected="false">圖鑑</button>
+      <button role="tab" data-page="me" aria-selected="false">戰績</button>
+    </div>
+    <div class="state" id="state"><span class="lamp"></span><span id="stateText">—</span></div>
+  </div>
+
+  <main class="main">
+    <section class="page" id="page-game"></section>
+    <section class="page" id="page-guide" hidden></section>
+    <section class="page" id="page-codex" hidden></section>
+    <section class="page" id="page-me" hidden></section>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <div class="pop" id="themeMenu" role="menu" hidden></div>
+  <div class="pop" id="setMenu" role="menu" hidden></div>
+  <div class="pop" id="fixMenu" role="dialog" hidden></div>
+</div>
+<script>window.PRISM_MANUAL_THEME = true;</script>
+<script src="common.js"></script>
+<script src="skins.js"></script>
+<script>
+const { pct, esc, num, clock, tm, an } = Prism;
+const $ = s => document.querySelector(s);
+let THEMES = [], THEME = {};
+const themesReady = fetch("themes.json").then(r => r.json()).then(j => { THEMES = j.groups; THEME = Object.fromEntries(THEMES.flatMap(g => g.items.map(t => [t.id, t]))); });
+let page = new URLSearchParams(location.search).get("page") || "game", last = null, committed = null, browsing = false, guideId = null, guideData = null, champs = null;
+
+/* ---------------- 分頁 */
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  page = b.dataset.page;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-" + page);
+  render(last);
+}));
+
+if (page !== "game") { const b0 = document.querySelector(`.seg button[data-page=${page}]`); if (b0) b0.click(); }
+
+/* ---------------- 彈出選單 */
+function openPop(btn, pop, build) {
+  const open = pop.hidden;
+  closePops();
+  if (!open) return;
+  build(); pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+  const first = pop.querySelector("[tabindex='0'],button"); if (first) first.focus({ preventScroll: true });
+}
+function closePops() {
+  document.querySelectorAll(".pop").forEach(p => p.hidden = true);
+  document.querySelectorAll(".ibtn").forEach(b => b.setAttribute("aria-expanded", "false"));
+  if (committed) setDir(committed);
+}
+document.addEventListener("click", e => { if (!e.target.closest(".pop,.ibtn")) closePops(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePops(); });
+$("#themeBtn").addEventListener("click", () => openPop($("#themeBtn"), $("#themeMenu"), buildThemeMenu));
+$("#setBtn").addEventListener("click", () => openPop($("#setBtn"), $("#setMenu"), buildSetMenu));
+
+function setDir(t) { Prism.setTheme(t); }
+let pvMode = "pick", hoverId = null;
+function pvSrc(id) { return `previews/${id}_${pvMode}.jpg`; }
+function showPreview(id) {
+  const t = THEME[id]; if (!t) return;
+  hoverId = id;
+  const img = $("#pvImg");
+  img.classList.remove("miss"); img.src = pvSrc(id);
+  $("#pvName").textContent = t.name; $("#pvDesc").textContent = t.desc;
+}
+function buildThemeMenu() {
+  const m = $("#themeMenu");
+  if (!m.dataset.built) {
+    m.innerHTML = `<div class="pop-h"><span>介面風格</span><small>滑過看預覽圖・點一下套用</small></div>
+      <div class="pv-big"><img id="pvImg" alt="" onerror="this.classList.add('miss')"><div class="pv-miss">預覽圖產生中</div>
+        <div class="pv-mode" role="tablist"><button data-pv="pick" aria-selected="true">選海克斯</button><button data-pv="mini" aria-selected="false">對局中</button></div>
+        <div class="pv-cap"><b id="pvName"></b><span id="pvDesc"></span></div></div>
+      <div class="th-list">${THEMES.map(g => `<div class="grp">${g.name}</div><div class="th-grid">${g.items.map(t => `
+        <button class="th" role="menuitemradio" data-theme="${t.id}" aria-checked="false" title="${t.desc}">
+          <span class="dots">${t.colors.map(c => `<i style="background:${c}"></i>`).join("")}</span><span class="nm">${t.short || t.name}</span><span class="ck">✓</span>
+        </button>`).join("")}</div>`).join("")}</div>`;
+    m.dataset.built = 1;
+    m.querySelectorAll(".th").forEach(t => {
+      const peek = () => showPreview(t.dataset.theme);     // 滑過只換上方預覽圖，介面不動；點了才套用
+      t.addEventListener("mouseenter", peek); t.addEventListener("focus", peek);
+      t.addEventListener("click", async () => { committed = t.dataset.theme; setDir(committed); markTheme(); closePops(); await Prism.set({ theme: committed }); });
+    });
+    m.querySelectorAll("[data-pv]").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation(); pvMode = b.dataset.pv;
+      m.querySelectorAll("[data-pv]").forEach(x => x.setAttribute("aria-selected", x === b));
+      showPreview(hoverId || committed);
+    }));
+    m.querySelector(".th-list").addEventListener("mouseleave", () => { if (committed) showPreview(committed); });
+  }
+  showPreview(committed);
+  markTheme();
+}
+function markTheme() {
+  document.querySelectorAll(".th").forEach(t => t.setAttribute("aria-checked", t.dataset.theme === committed));
+  const t = THEME[committed]; if (!t) return;
+  $("#themeName").textContent = t.short || t.name;
+  $("#themeDots").innerHTML = t.colors.map(c => `<i style="background:${c}"></i>`).join("");
+}
+function swRow(k, title, sub) {
+  const on = !!(last && last.settings[k]);
+  return `<div class="row-sw" data-toggle="${k}" tabindex="0" role="menuitemcheckbox" aria-checked="${on}"><div class="tx">${title}${sub ? `<small>${sub}</small>` : ""}</div><span class="sw" aria-checked="${on}"></span></div>`;
+}
+function buildSetMenu() {
+  if (!last) return;
+  $("#setMenu").innerHTML = `<div class="pop-h">遊戲中顯示</div>
+    ${swRow("overlayCards", "卡片上方的參考", "組合標籤、選取率")}
+    ${swRow("overlaySide", "右側清單", "組合優先，其次依選取率")}
+    ${swRow("overlayMini", "對局小浮窗", "已選的海克斯")}
+    ${swRow("roster", "每個人的近期戰績", "房間、選角、載入畫面的卡片上")}
+    <div class="div"></div>
+    ${swRow("motion", "動態效果", "關掉後所有動畫停止，最省資源")}
+    <div class="div"></div>
+    ${swRow("discord", "同步到 Discord 狀態")}
+    <div class="row-sw" id="dcTest" tabindex="0" role="menuitem"><div class="tx">傳送測試狀態到 Discord<small>用假的對局（4 個海克斯）顯示 60 秒，到 Discord 點自己的頭像就看得到</small></div><span class="go">送出</span></div>
+    <div class="fine">資料 ${esc(last.data.version)} · 每 6 小時檢查更新<br>
+      <a href="https://arammayhem.com/data/" target="_blank">Data: arammayhem.com</a>（CC BY 4.0）· Riot Data Dragon · CommunityDragon<br>
+      非官方工具，未獲 Riot Games 認可。不顯示勝率。</div>`;
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-toggle]");
+  if (!t) return;
+  const k = t.dataset.toggle;
+  last.settings[k] = !last.settings[k];
+  if (!$("#setMenu").hidden) buildSetMenu();
+  renderFoot(last);
+  await Prism.set({ [k]: last.settings[k] });
+});
+document.addEventListener("click", async e => {
+  const t = e.target.closest("#dcTest");
+  if (!t) return;
+  t.querySelector(".go").textContent = "已送出";
+  const r = await fetch("/api/discord-test", { method: "POST" }).then(r => r.json()).catch(() => ({ error: "連不上" }));
+  if (r.error) t.querySelector(".go").textContent = r.error;
+});
+document.addEventListener("keydown", e => { const t = e.target.closest("[data-toggle]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); t.click(); } });
+
+/* ---------------- 對局頁 */
+const LV = ["開局", "7 級", "11 級", "15 級"];
+function slots(picks, expected) {
+  // 認不出來的「？」和漏抓的（該有卻沒記到）都可以點來補登
+  let h = picks.map((p, i) => p.id
+    ? `<div class="aug r-${p.rarity}${tm(p)}"><div class="ic"><img src="${p.icon}" alt=""></div><span class="t">${an(p)}</span></div>`
+    : `<button class="aug fixme" data-fix="${i}" title="認不出來，點一下補登"><div class="ic">？</div><span class="t">點此補登</span></button>`).join("");
+  for (let i = picks.length; i < 4; i++) h += i < expected
+    ? `<button class="aug fixme" data-fix="${i}" title="這個沒抓到，點一下補登"><div class="ic">${LV[i]}</div><span class="t">漏抓・補登</span></button>`
+    : `<div class="aug empty"><div class="ic">${LV[i]}</div><span class="t">尚未選</span></div>`;
+  return `<div class="slots">${h}</div>`;
+}
+/* ---------------- 最近戰績（大廳） */
+let openMatch = null;
+function ago(ms) {
+  const s = (Date.now() - ms) / 1000;
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} 分鐘前`;
+  if (s < 86400) return `${Math.round(s / 3600)} 小時前`;
+  return `${Math.round(s / 86400)} 天前`;
+}
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const kfmt = n => n >= 10000 ? (n / 1000).toFixed(1) + "k" : num(n);
+function historyPart(h, off, title) {
+  const n = h.matches.length, rec = h.wins + h.losses;
+  const kd = h.matches.filter(m => !m.remake);
+  const avg = kd.length ? kd.reduce((s, m) => s + m.ratio, 0) / kd.length : 0;
+  const rows = h.matches.map(m => {
+    const res = m.remake ? "is-remake" : m.win ? "is-win" : "is-loss";   // 不用 .win：設計稿樣式裡 .win 是整個視窗
+    const open = openMatch === m.id;
+    const augs = m.augments.map(a => a.icon ? `<img class="a r-${a.rarity}${tm(a)}" src="${a.icon}" alt="${esc(a.name)}" title="${esc(a.name)}">` : `<span class="a q" title="${esc(a.name)}">？</span>`).join("");
+    const items = m.items.map(i => `<img src="${i.icon || ""}" alt="${esc(i.name)}" title="${esc(i.name)}">`).join("");
+    const s = m.stats;
+    const more = open ? `<div class="mh-more">
+        ${m.augments.length ? `<div class="mh-augs">${m.augments.map(a => `<span class="r-${a.rarity}${tm(a)}">${a.icon ? `<img src="${a.icon}" alt="">` : ""}${an(a)}</span>`).join("")}</div>` : ""}
+        <div class="mh-stats">
+          <div>對英雄傷害<b>${kfmt(s.dmg)}</b></div><div>承受傷害<b>${kfmt(s.taken)}</b></div><div>治療<b>${kfmt(s.heal)}</b></div>
+          <div>金錢<b>${kfmt(s.gold)}</b></div><div>補刀<b>${num(s.cs)}</b></div><div>最多連殺<b>${["—", "—", "雙殺", "三殺", "四殺", "五殺"][s.multi] || num(s.multi)}</b></div>
+        </div>
+        ${m.items.length ? `<div class="mh-items">${m.items.map(i => `<span>${i.icon ? `<img src="${i.icon}" alt="">` : ""}${esc(i.name)}</span>`).join("")}</div>` : ""}
+      </div>` : "";
+    return `<div class="mh ${res} ${open ? "open" : ""}" data-mh="${m.id}" role="button" tabindex="0" aria-expanded="${open}">
+      <div class="face"><img src="${m.champion.icon || ""}" alt=""><span class="lv num">${m.level}</span></div>
+      <div class="t"><b>${m.remake ? "重開" : m.win ? "勝利" : "失敗"}</b><span>${esc(m.champion.name)}</span><span>${esc(m.queue)}</span><span class="num">${mmss(m.duration)}</span><span>${ago(m.at + m.duration * 1000)}</span></div>
+      <div class="k num">${m.kda.join(" / ")}<small>${m.ratio.toFixed(2)} KDA</small></div>
+      <div class="ic">${augs}${augs && items ? '<i class="sep"></i>' : ""}${items}</div>
+      ${more}
+    </div>`;
+  }).join("");
+  return `<div class="part" style="margin-top:4px"><div class="sec-h"><b>${title || `最近 ${n} 場`}</b><span class="r">${rec ? `<span class="num">${h.wins}</span> 勝 <span class="num">${h.losses}</span> 敗 · KDA <span class="num">${avg.toFixed(2)}</span>` : ""}</span></div>
+    <div class="rows mh-list">${rows}</div>
+    <div class="mh-note">${off ? `客戶端沒開，顯示上次的紀錄（${ago(h.updatedAt * 1000)}更新）` : "點一場看詳細；打完一場後約 1 分鐘內自動更新"}</div></div>`;
+}
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-mh]");
+  if (!r) return;
+  openMatch = openMatch === +r.dataset.mh ? null : +r.dataset.mh;
+  render(last);
+});
+document.addEventListener("keydown", e => { const r = e.target.closest("[data-mh]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
+
+function topAugs(top, c) {
+  const rows = (top || []).map((a, i) => `<div class="rw r-${a.rarity}${tm(a)}"><img src="${a.icon}" alt=""><span><b class="num">${i + 1}</b>　${an(a)}</span><span class="g">${esc(a.label)}</span><span class="w num">${a.pr != null ? a.pr.toFixed(1) + "%" : "–"}</span></div>`).join("");
+  return `<div class="part"><div class="sec-h"><b>${esc(c.name)}的海克斯前五名</b><span class="r">組合參考 · 選取率</span></div>
+    <div class="rows">${rows || `<div class="rw"><span></span><span class="g">沒有資料</span></div>`}</div></div>`;
+}
+/* ---------------- 其他玩家的近期戰績（房間／選角／載入畫面） */
+function rosterRow(p) {
+  const s = p.stats, c = p.champion;
+  let r = "", sub = "";
+  if (p.hidden) sub = "客戶端隱藏了名字，不查詢";
+  else if (!s) sub = "讀取戰績中…";
+  else if (s.error) sub = "查不到戰績";
+  else if (!s.n) sub = "近期沒有對戰紀錄";
+  else {
+    const wr = Math.round(s.wr * 100);
+    const ch = s.champ ? (s.champ.n ? ` · ${esc(c ? c.name : "這隻")} <b class="num">${s.champ.n}</b> 場 <b class="num">${s.champ.wins}</b> 勝` : ` · 第一次玩${esc(c ? c.name : "這隻")}`) : "";
+    sub = `<b class="num">${s.wins}</b> 勝 <b class="num">${s.n - s.wins}</b> 敗 · KDA <b class="num">${s.kda.join("/")}</b>`;
+    const st = s.streak >= 2 ? `<span class="rs-tag rs-up">${s.streak} 連勝</span>` : s.streak <= -2 ? `<span class="rs-tag rs-down">${-s.streak} 連敗</span>` : "";
+    r = `<div class="rs-r"><b class="rs-wr num ${wr >= 55 ? "rs-hi" : wr < 45 ? "rs-lo" : ""}">${wr}%</b>${st}</div>`;
+    sub += `<div class="rs-dl"><div class="rs-dots">${s.recent.map(w => `<i class="${w ? "rs-w" : "rs-l"}"></i>`).join("")}</div><span>${ch.replace(/^ · /, "")}</span></div>`;
+  }
+  const pu = p.puuid, open = pu && openPu === pu;
+  return `<div class="rs-item"><div class="rs-row${p.me ? " rs-me" : ""}${open ? " open" : ""}"${pu ? ` data-pu="${esc(pu)}" role="button" tabindex="0" aria-expanded="${!!open}" title="點一下看這個人最近的對戰"` : ""}>${c && c.icon ? `<img src="${c.icon}" alt="">` : `<div class="rs-noface"></div>`}
+    <div style="min-width:0"><div class="rs-nm">${esc(p.name || "（名字未公開）")}${p.tag ? `<small>#${esc(p.tag)}</small>` : ""}</div><div class="rs-sub">${sub}</div></div>${r}</div>${open ? playerGames(pu) : ""}</div>`;
+}
+/* 點名單上的人：展開他最近的對戰（資料是查戰績時已經拿到的） */
+let openPu = null;
+const pgames = {};
+function playerGames(pu) {
+  const d = pgames[pu];
+  if (!d) {
+    pgames[pu] = "loading";
+    Prism.get("/api/player/" + encodeURIComponent(pu)).then(j => { pgames[pu] = j || { matches: null }; render(last); });
+  }
+  if (!d || d === "loading") return `<div class="pm-list"><div class="pm-msg">讀取中…</div></div>`;
+  if (!d.matches) return `<div class="pm-list"><div class="pm-msg">還沒查到這個人的戰績，稍後再點一次</div></div>`;
+  if (!d.matches.length) return `<div class="pm-list"><div class="pm-msg">最近沒有配對對戰</div></div>`;
+  return `<div class="pm-list">${d.matches.map(m => `<div class="pm ${m.remake ? "is-remake" : m.win ? "is-win" : "is-loss"}">
+      <img src="${m.champion.icon || ""}" alt=""><b>${m.remake ? "重開" : m.win ? "勝利" : "失敗"}</b>
+      <span class="t">${esc(m.champion.name)} · ${esc(m.queue)} · ${ago(m.at + m.duration * 1000)}</span>
+      <span class="num">${m.kda.join(" / ")}</span></div>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-pu]");
+  if (!r) return;
+  const pu = r.dataset.pu;
+  openPu = openPu === pu ? null : pu;
+  if (openPu && pgames[pu] && pgames[pu] !== "loading" && !(pgames[pu].matches || []).length) delete pgames[pu];   // 上次沒資料：重新問
+  render(last);
+});
+document.addEventListener("keydown", e => { const r = e.target.closest("[data-pu]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
+function rosterPart(v) {
+  const r = v.roster;
+  if (!r || !r.teams.some(t => t.length)) return "";
+  const title = { lobby: "房間裡的人", champselect: "隊友的近期戰績", loading: "這場每個人的近期戰績", game: "這場的玩家" }[r.stage] || "近期戰績";
+  const teams = r.stage === "loading" || r.stage === "game"
+    ? r.teams.map((t, i) => `<div class="rs-team">${i ? "紅方" : "藍方"}${t.some(p => p.me) ? "・我方" : ""}</div>${t.map(rosterRow).join("")}`).join("")
+    : r.teams[0].map(rosterRow).join("");
+  return `<div class="part"><div class="sec-h"><b>${title}</b><span class="r">${r.queue === 2400 ? "大亂鬥" : ""}近 20 場</span></div><div class="rs-list">${teams}</div></div>`;
+}
+function gamePage(v) {
+  const g = v.game, cs = v.champSelect;
+  if (g) {
+    const c = g.champion || {}, a = v.augments, items = g.items || [];
+    let h = `<div class="lead">${c.icon ? `<img class="face" src="${c.icon}" alt="">` : `<div class="face"></div>`}
+      <div><div class="ttl">${esc(c.name || "")}</div>
+        <div class="info"><span>Lv <b class="num">${g.level}</b></span><span><b class="num">${g.kda.join(" / ")}</b></span>${g.dead ? "<span>陣亡中</span>" : ""}</div></div>
+      <div class="big"><div class="v gold-v">${num(Math.floor(g.gold))}</div><div class="k">金錢</div></div></div>`;
+    h += rosterPart(v);
+    if (g.mayhem) h += `<div class="part"><div class="sec-h"><b>海克斯</b><span class="r num">${(a ? a.picks.length : 0)} / 4</span></div>${slots(a ? a.picks : [], a ? a.expected : 0)}</div>`;
+    h += `<div class="part"><div class="sec-h"><b>裝備</b></div><div class="gear">${items.map(i => `<div class="s"><img src="${i.icon}" alt="${esc(i.name)}" title="${esc(i.name)}"></div>`).join("")}${'<div class="s"></div>'.repeat(Math.max(0, 6 - items.length))}</div>
+      </div>`;
+    return h;
+  }
+  if (cs && cs.champion) {
+    const c = cs.champion, bench = [...cs.bench].sort((x, y) => (y.pr || 0) - (x.pr || 0));
+    return `<div class="lead"><img class="face" src="${c.icon}" alt=""><div><div class="ttl">${esc(c.name)}</div><div class="info"><span>${esc(c.title)}</span></div></div>
+        <div class="big"><div class="v num">${c.pr != null ? c.pr.toFixed(1) + "%" : "–"}</div><div class="k">選取率${c.prRank ? ` <span class="grade">#${c.prRank}</span>` : ""}</div></div></div>
+      ${bench.length ? `<div class="part"><div class="sec-h"><b>板凳</b><span class="r">依選取率</span></div><div class="bench">
+        ${bench.map(b => `<div class="b"><img src="${b.icon}" alt="">${esc(b.name)}<span class="w">${b.pr != null ? b.pr.toFixed(1) + "%" : "–"}</span></div>`).join("")}</div></div>` : ""}
+      ${rosterPart(v)}
+      ${topAugs(cs.top, c)}`;
+  }
+  const off = v.phase === "offline";
+  const facts = `<div class="facts"><div class="fact"><span>資料版本</span><b class="num">${esc(v.data.version || "下載中…")}</b></div>
+      <div class="fact"><span>遊戲版本</span><b class="num">${esc(v.data.patch || "—")}</b></div></div>`;
+  if (v.roster) return rosterPart(v) + (v.history ? historyPart(v.history, off) : "");
+  if (v.history) return historyPart(v.history, off) + `<div class="empty-st" style="padding-top:8px">${facts}</div>`;
+  return `<div class="empty-st"><div class="glyph"></div><h2>${off ? "等待英雄聯盟" : "在大廳"}</h2>
+    <p>${off ? "開啟英雄聯盟後會自動偵測，不用另外操作。" : "進入選角或對局後，這裡會顯示英雄、海克斯和裝備。"}</p>
+    ${facts}</div>`;
+}
+
+/* ---------------- 戰績頁：自己的資料＋最近幾十場統計；遊戲中／房間裡可以點每個人看他的對戰 */
+let prof = null, profAt = 0, profKey = null;
+async function mePage(v) {
+  const key = v.history && v.history.updatedAt;
+  if (!prof || key !== profKey || Date.now() - profAt > 60000) { prof = await Prism.get("/api/profile") || prof; profAt = Date.now(); profKey = key; }
+  const off = v.phase === "offline", p = prof || {}, me = p.me;
+  let h = "";
+  const ros = v.roster && v.roster.teams.some(t => t.length) ? rosterPart(v) : "";
+  if (ros && (v.roster.stage === "game" || v.roster.stage === "loading")) h += ros;     // 遊戲中：這場的人放最上面
+  const wr = p.n ? Math.round(p.wr * 100) : null;
+  h += `<div class="lead me-lead">${me && me.icon ? `<img class="face" src="${me.icon}" alt="">` : `<div class="face"></div>`}
+    <div style="min-width:0"><div class="ttl">${me ? esc(me.name) : "召喚師"}${me && me.tag ? `<small class="me-tag">#${esc(me.tag)}</small>` : ""}</div>
+      <div class="info">${me ? `<span>Lv <b class="num">${me.level}</b></span><span class="me-xp" title="升級進度 ${me.progress}%"><i style="width:${me.progress}%"></i></span>` : `<span>${off ? "客戶端沒開" : "讀取中…"}</span>`}</div></div>
+    <div class="big"><div class="v ${wr == null ? "" : wr >= 55 ? "rs-hi" : wr < 45 ? "rs-lo" : ""}">${wr == null ? "—" : wr + "%"}</div><div class="k">${p.n ? `近 ${p.n} 場${p.scope === "mayhem" ? "大亂鬥" : ""}勝率` : "還沒有對戰紀錄"}</div></div></div>`;
+  if (p.n) {
+    const st = p.streak >= 2 ? `<span class="rs-tag rs-up">${p.streak} 連勝</span>` : p.streak <= -2 ? `<span class="rs-tag rs-down">${-p.streak} 連敗</span>` : "";
+    h += `<div class="part"><div class="sec-h"><b>表現</b><span class="r">${p.scope === "mayhem" ? "只算海克斯大亂鬥" : "全部模式"}</span></div>
+      <div class="me-grid">
+        <div class="fact"><span>勝敗</span><b class="num">${p.wins} 勝 ${p.n - p.wins} 敗</b></div>
+        <div class="fact"><span>平均 KDA · ${p.ratio}</span><b class="num">${p.kda.join("/")}</b></div>
+        <div class="fact"><span>平均對英雄傷害</span><b class="num">${kfmt(p.dmg)}</b></div>
+        <div class="fact"><span>三殺／四殺／五殺</span><b class="num">${p.multi["3"]} / ${p.multi["4"]} / ${p.multi["5"]}</b></div>
+      </div>
+      <div class="me-form"><span>最近 ${p.recent.length} 場</span><div class="rs-dots">${p.recent.map(w => `<i class="${w ? "rs-w" : "rs-l"}"></i>`).join("")}</div>${st}</div></div>`;
+    h += `<div class="part"><div class="sec-h"><b>常用英雄</b><span class="r">場數・勝敗・KDA</span></div><div class="rows">
+      ${p.champions.map(c => `<div class="rw me-ch"><img src="${c.icon || ""}" alt=""><span>${esc(c.name)}<small class="num">${c.kda.join(" / ")}</small></span><span class="g num">${c.n} 場</span><span class="w num">${c.wins} 勝 ${c.n - c.wins} 敗</span></div>`).join("")}</div></div>`;
+    if (p.augments.length) h += `<div class="part"><div class="sec-h"><b>常選的海克斯</b><span class="r">選過幾次</span></div><div class="rows">
+      ${p.augments.map(a => `<div class="rw r-${a.rarity}${tm(a)}"><img src="${a.icon || ""}" alt=""><span>${an(a)}</span><span class="g"></span><span class="w num">${a.n} 次</span></div>`).join("")}</div></div>`;
+  }
+  if (ros && !(v.roster.stage === "game" || v.roster.stage === "loading")) h += ros;
+  if (p.matches && p.matches.length) {
+    const ms = p.matches.filter(m => !m.remake);
+    h += historyPart({ matches: p.matches, updatedAt: p.updatedAt, wins: ms.filter(m => m.win).length, losses: ms.filter(m => !m.win).length }, off, `最近 ${p.matches.length} 場（全部模式）`);
+  } else if (!p.n) h += `<div class="empty-st"><div class="glyph"></div><h2>${off ? "等待英雄聯盟" : "還沒有戰績"}</h2><p>${off ? "開啟英雄聯盟後會自動讀取自己的戰績。" : "打完一場配對對戰後，這裡會顯示統計。"}</p></div>`;
+  return h;
+}
+
+/* ---------------- 海克斯補登 */
+let augList = null, fixIndex = null;
+async function openFix(i) {
+  closePops();
+  fixIndex = i;
+  augList = augList || await Prism.get("/api/augments") || [];
+  const m = $("#fixMenu");
+  m.innerHTML = `<div class="pop-h"><span>補登第 ${i + 1} 個海克斯</span><small>選了會記住，下次自動認得</small></div>
+    <div class="fix-q"><input id="fixQ" class="search" placeholder="輸入海克斯名稱" autocomplete="off"></div>
+    <div class="fix-list" id="fixList"></div>`;
+  m.hidden = false;
+  fillFix("");
+  $("#fixQ").focus();
+}
+function fillFix(q) {
+  const have = new Set(((last && last.augments && last.augments.picks) || []).map(p => p.id).filter(Boolean));
+  const RN = { prismatic: "稜鏡", gold: "黃金", silver: "白銀" };
+  const list = augList.filter(a => !have.has(a.id) && (!q || a.name.includes(q))).slice(0, 60);
+  $("#fixList").innerHTML = list.map(a => `<button class="fix-it r-${a.rarity}${tm(a)}" data-aid="${a.id}"><img src="${a.icon}" alt="" loading="lazy"><span>${an(a)}</span><small>${RN[a.rarity] || ""}</small></button>`).join("")
+    || `<div class="fine">找不到「${esc(q)}」</div>`;
+}
+document.addEventListener("input", e => { if (e.target.id === "fixQ") fillFix(e.target.value.trim()); });
+document.addEventListener("click", async e => {
+  const f = e.target.closest("[data-fix]");
+  if (f) { e.stopPropagation(); openFix(+f.dataset.fix); return; }
+  const it = e.target.closest(".fix-it");
+  if (it && fixIndex != null) {
+    const r = await fetch("/api/augments/fix", { method: "POST", body: JSON.stringify({ index: fixIndex, id: +it.dataset.aid }) }).then(r => r.json()).catch(() => ({}));
+    if (r.ok) closePops(); else it.classList.add("bad");
+  }
+});
+
+/* ---------------- 英雄頁 */
+async function guidePage(v) {
+  const auto = (v.game && v.game.champion && v.game.champion.id) || (v.champSelect && v.champSelect.champion && v.champSelect.champion.id);
+  const id = browsing ? null : (guideId || auto);
+  if (!id) {
+    champs = champs || await Prism.get("/api/champions") || [];
+    const q = ($("#q") && $("#q").value) || "";
+    const list = champs.filter(c => !q || c.name.includes(q) || c.title.includes(q) || c.alias.toLowerCase().includes(q.toLowerCase()));
+    return `<input id="q" class="search" placeholder="搜尋英雄：名稱、稱號或英文" value="${esc(q)}" autocomplete="off">
+      <div class="cg">${list.slice(0, 72).map(c => `<button data-cid="${c.id}"><img src="${c.icon}" alt="" loading="lazy">${esc(c.name)}</button>`).join("")}</div>`;
+  }
+  if (!guideData || guideData.champion.id !== id) guideData = await Prism.get(`/api/guide/${id}`);
+  const G = guideData;
+  if (!G || G.error) return `<div class="empty-st"><h2>沒有資料</h2><p>這隻英雄在目前版本的樣本不足。</p></div>`;
+  const c = G.champion;
+  const tag = r => `<span class="w combo-${r.type}">${esc(r.label)}</span>`;
+  const rows = G.augments.map(a => `<div class="rw r-${a.rarity}${tm(a)}"><img src="${a.icon}" alt=""><span>${an(a)}</span><span class="g num">${a.pr != null ? a.pr.toFixed(1) + "%" : ""}</span>${tag(a)}</div>`).join("");
+  return `<button class="crumb" data-browse>‹ 所有英雄</button>
+    <div class="lead"><img class="face" src="${c.icon}" alt=""><div><div class="ttl">${esc(c.name)}</div><div class="info"><span>${esc(c.title)}</span></div></div>
+      <div class="big"><div class="v num">${c.pr != null ? c.pr.toFixed(1) + "%" : "–"}</div><div class="k">選取率${c.prRank ? ` <span class="grade">#${c.prRank}</span>` : ""}</div></div></div>
+    <div class="part"><div class="sec-h"><b>海克斯組合參考</b><span class="r">arammayhem.com 整理</span></div><div class="rows">${rows || `<div class="rw"><span></span><span class="g">這隻英雄還沒有整理好的組合</span></div>`}</div></div>
+    ${G.trios.length ? `<div class="part"><div class="sec-h"><b>多海克斯組合</b></div><div class="rows">${G.trios.map(t => `<div class="combo"><div class="ic">${t.augs.map(a => `<img src="${a.icon}" alt="">`).join("")}</div><span>${t.augs.map(a => esc(a.name)).join("、")}</span>${tag(t)}</div>`).join("")}</div></div>` : ""}
+    <div class="fine">組合標籤來自 <a href="https://arammayhem.com/data/" target="_blank">arammayhem.com</a>（CC BY 4.0），僅供參考；選取率為有限樣本，不是全球資料。</div>`;
+}
+
+/* ---------------- 海克斯圖鑑 */
+let codex = null, codexId = null, codexData = null, cxRar = "all", cxSort = "tier";
+const RAR_TW = { prismatic: "稜鏡", gold: "黃金", silver: "白銀" };
+// 遊戲說明文字裡的標籤（<scaleAD>、<healing>…）→ 上色的 span；其餘一律跳脫
+function richText(s) {
+  return esc(s || "").replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+    .replace(/&lt;\/\w+&gt;/g, "</span>")
+    .replace(/&lt;(\w+)(?:\s[^&]*(?:&[^;]+;[^&]*)*)?&gt;/g, (_, t) => `<span class="kw kw-${t.toLowerCase()}">`);
+}
+async function codexPage(v) {
+  const wr = v.settings.showWinrate;
+  if (codexId) {
+    if (!codexData || codexData.id !== codexId) codexData = await Prism.get(`/api/codex/${codexId}`);
+    const A = codexData;
+    if (!A || A.error) return `<button class="crumb" data-cx-back>‹ 所有海克斯</button><div class="empty-st"><h2>找不到這個海克斯</h2></div>`;
+    const body = A.tooltip || A.desc;
+    return `<button class="crumb" data-cx-back>‹ 所有海克斯</button>
+      <div class="lead cx-lead r-${A.rarity}${tm(A)}"><img class="face cx-face" src="${A.icon || ""}" alt=""><div><div class="ttl">${an(A)}</div>
+        <div class="info"><span class="cx-rar">${esc(RAR_TW[A.rarity] || "")}海克斯</span>${A.pr != null ? `<span>選取率 <b class="num">${A.pr.toFixed(1)}%</b></span>` : ""}</div></div>
+        <div class="big"><div class="v">${wr && A.wr != null ? pct(A.wr) : esc(A.tier)}</div><div class="k">${wr && A.wr != null ? "全英雄勝率" : esc(A.tierLabel || "全英雄評級")}${A.tierWord ? ` <span class="grade">${esc(A.tierWord)}</span>` : ""}</div></div></div>
+      ${body ? `<div class="part"><div class="sec-h"><b>效果</b></div><div class="rows cx-desc">${richText(body)}</div></div>` : ""}
+      ${A.top && A.top.length ? `<div class="part"><div class="sec-h"><b>${esc(A.topLabel || "適合的英雄")}</b><span class="r">點英雄看攻略</span></div>
+        <div class="cg cx-champs">${A.top.map(c => `<button data-goto-cid="${c.id}"><img src="${c.icon}" alt="" loading="lazy">${esc(c.name)}${c.label ? `<small>${esc(c.label)}</small>` : ""}</button>`).join("")}</div></div>` : ""}
+      ${A.url ? `<div class="mh-note"><a href="${esc(A.url)}" target="_blank">在 arammayhem.com 看更多</a></div>` : ""}`;
+  }
+  codex = codex || await Prism.get("/api/codex") || [];
+  const q = (($("#cq") && $("#cq").value) || "").trim();
+  let list = codex.filter(a => (cxRar === "all" || a.rarity === cxRar) && (!q || a.name.includes(q) || (a.desc || "").includes(q)));
+  const sorts = codex.some(a => a.tierNum < 9) ? [["tier", "評級"], ["pr", "選取率"], ["name", "名稱"]] : [["pr", "選取率"], ["name", "名稱"]];
+  const sk = sorts.some(([k]) => k === cxSort) ? cxSort : sorts[0][0];
+  const by = { tier: (a, b) => a.tierNum - b.tierNum || (b.pr || 0) - (a.pr || 0), pr: (a, b) => (b.pr || 0) - (a.pr || 0), name: (a, b) => a.name.localeCompare(b.name, "zh-Hant") }[sk];
+  list = [...list].sort(by);
+  const chip = (k, label, cur, attr) => `<button class="cx-chip ${k === cur ? "on" : ""}" ${attr}="${k}">${label}</button>`;
+  return `<input id="cq" class="search" placeholder="搜尋海克斯：名稱或效果（例如 護盾、攻速）" value="${esc(q)}" autocomplete="off">
+    <div class="cx-bar"><div class="cx-chips">${chip("all", "全部", cxRar, "data-cx-rar")}${["prismatic", "gold", "silver"].map(r => chip(r, RAR_TW[r], cxRar, "data-cx-rar")).join("")}</div>
+      <div class="cx-chips">${sorts.map(([k, l]) => chip(k, l, sk, "data-cx-sort")).join("")}</div></div>
+    <div class="mh-note" style="margin:0 0 8px">${list.length} 個海克斯</div>
+    <div class="cx-grid">${list.map(a => `<button class="cx r-${a.rarity}${tm(a)}" data-cx="${a.id}" title="${esc((a.desc || "").replace(/<[^>]+>/g, ""))}">
+      <img src="${a.icon || ""}" alt="" loading="lazy"><span class="n">${an(a)}</span>
+      <span class="m num">${sk === "pr" || !(a.tierNum < 9) ? (a.pr != null ? a.pr.toFixed(1) + "%" : "–") : esc(a.tier)}</span></button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-cx],[data-cx-back],[data-cx-rar],[data-cx-sort],[data-goto-cid]");
+  if (!t) return;
+  if (t.dataset.cx) { codexId = +t.dataset.cx; $(".main").scrollTop = 0; }
+  else if ("cxBack" in t.dataset) codexId = null;
+  else if (t.dataset.cxRar) cxRar = t.dataset.cxRar;
+  else if (t.dataset.cxSort) cxSort = t.dataset.cxSort;
+  else if (t.dataset.gotoCid) {
+    guideId = +t.dataset.gotoCid; guideData = null; browsing = false;
+    document.querySelector('.seg button[data-page=guide]').click(); $(".main").scrollTop = 0; return;
+  }
+  render(last);
+});
+document.addEventListener("input", e => { if (e.target.id === "cq") render(last); });
+
+/* ---------------- 底列 */
+function renderFoot(v) {
+  const d = v.discord, on = v.settings.discord;
+  const sub = d && d.testing ? `測試中，剩 ${d.testing} 秒：${d.preview.details}　${d.preview.state}` : !on ? "已關閉" : d && d.preview ? `${d.preview.details}　${d.preview.state || ""}` : d && d.connected ? "已連線，進入對局後顯示" : "找不到 Discord，會自動重試";
+  $("#foot").className = "foot" + (on ? " on" : "");
+  $("#foot").innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.7 16.7 0 0 0 15.2 4l-.5 1a15.5 15.5 0 0 0-5.4 0l-.5-1a16.7 16.7 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.8 16.8 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10.9 0l.4.3-1.7.8 1.1 1.7a16.8 16.8 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+    <div class="tx"><b>Discord 狀態</b><span>${esc(sub)}</span></div>
+    <button class="sw" data-toggle="discord" role="switch" aria-checked="${!!on}" aria-label="同步到 Discord 狀態"></button>`;
+}
+
+/* ---------------- 繪製 */
+async function render(v) {
+  if (!v) return;
+  await themesReady;
+  last = v;
+  if (!committed || (!Prism.forced && v.settings.theme !== committed && $("#themeMenu").hidden)) { committed = Prism.forced || v.settings.theme; setDir(committed); }
+  markTheme();
+  $("#patch").textContent = v.data.patch || "—";
+  const live = v.phase === "ingame" && v.game;
+  $("#state").className = "state" + (v.phase === "ingame" || v.phase === "champselect" ? " live" : "");
+  $("#stateText").innerHTML = live ? `${esc(v.game.modeName)} · <span class="num">${clock(v.game.time)}</span>` : { champselect: "選角中", lobby: "大廳", offline: "未開遊戲", ingame: "遊戲中" }[v.phase];
+  renderFoot(v);
+  if (page === "game") { const h = gamePage(v); if ($("#page-game").dataset.h !== h) { $("#page-game").innerHTML = h; $("#page-game").dataset.h = h; } }
+  if (page === "codex") await renderPage($("#page-codex"), () => codexPage(v), "cq");
+  if (page === "me") { const h = await mePage(v); if ($("#page-me").dataset.h !== h) { $("#page-me").innerHTML = h; $("#page-me").dataset.h = h; } }
+  if (page === "guide") {
+    const el = $("#page-guide"), active = document.activeElement && document.activeElement.id === "q";
+    const pos = active ? document.activeElement.selectionStart : null;
+    const h = await guidePage(v);
+    if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; if (active && $("#q")) { $("#q").focus(); $("#q").setSelectionRange(pos, pos); } }
+  }
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cid]");
+  if (c) { guideId = +c.dataset.cid; guideData = null; browsing = false; $(".main").scrollTop = 0; render(last); return; }
+  if (e.target.closest("[data-browse]")) { guideId = null; guideData = null; browsing = true; render(last); }
+});
+document.addEventListener("input", e => { if (e.target.id === "q") render(last); });
+// 頁面重畫時保留搜尋框的游標位置
+async function renderPage(el, make, inputId) {
+  const active = document.activeElement && document.activeElement.id === inputId;
+  const pos = active ? document.activeElement.selectionStart : null;
+  const h = await make();
+  if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; if (active && $("#" + inputId)) { $("#" + inputId).focus(); $("#" + inputId).setSelectionRange(pos, pos); } }
+}
+Prism.on(render);
+Prism.connect();
+</script>
+</body>
+</html>

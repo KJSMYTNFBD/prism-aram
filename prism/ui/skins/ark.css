@@ -1,0 +1,228 @@
+/* 明日方舟 Arknights
+   深灰底＋斜切黑白大色塊、白色資訊方塊配黑色壓縮大字（像首頁「作戰」）、藍色方塊與小三角角標、
+   背景大字英文水印、「▸▸」標題、細灰框、黃色等級圈、橙色進度條、半透明深灰面板。 */
+[data-dir=ark] .prod{
+  --bg:#191919;--panel:#262626;--panel2:#333;--line:#5a5a5a;--line2:#353535;
+  --ink:#f3f3f3;--mute:#9c9c9c;--accent:#0098dc;--accent-ink:#fff;--good:#5fd17a;--bad:#ff5b4a;
+  --gold:#ffcd2e;--silver:#c7ccd1;--prism:#c48cff;
+  --font-body:"Noto Sans TC",sans-serif;
+  --font-num:"Rajdhani","Noto Sans TC",sans-serif;
+  --font-disp:"Noto Sans TC",sans-serif;
+  --ak-blue:#0098dc;--ak-blue2:#00b4ff;--ak-or:#ff8a1f;--ak-yel:#ffd200;--ak-white:#ececec;
+  --ak-cond:"Saira Condensed","Noto Sans TC",sans-serif;
+  --ak-dots:radial-gradient(circle,rgba(255,255,255,.06) 0 .8px,transparent 1.2px) 0 0/4px 4px;
+  --ak-dotsk:radial-gradient(circle,rgba(0,0,0,.07) 0 .8px,transparent 1.2px) 0 0/4px 4px;
+}
+[data-dir=ark] .shell{
+  --fill:#ececec;--fill-ink:#111;--rad:0px;--rad-s:0px;--edge:1px solid #444;--sec-gap:18px;--card:#262626;
+  background:linear-gradient(118deg,transparent 0 42%,rgba(255,255,255,.07) 42% 58%,transparent 58% 63%,rgba(255,255,255,.04) 63% 70%,transparent 70%),
+    linear-gradient(200deg,rgba(0,0,0,.5) 0 30%,transparent 30%),
+    radial-gradient(120% 70% at 30% 30%,#2a2a2a,#121212);
+}
+/* 背景大字英文水印 */
+[data-dir=ark] .shell::before{content:"PRISM";position:absolute;left:-10px;bottom:52px;z-index:-1;pointer-events:none;
+  font:800 150px/0.8 "Saira Condensed",sans-serif;letter-spacing:-.02em;color:rgba(255,255,255,.035)}
+[data-dir=ark] .shell::after{content:"TERMINAL · AUG-SYS";position:absolute;right:10px;bottom:56px;z-index:-1;pointer-events:none;
+  font:600 10px "Saira Condensed",sans-serif;letter-spacing:.3em;color:rgba(255,255,255,.18)}
+
+/* ---------- 頂列：分節深灰方塊按鈕 */
+[data-dir=ark] .top{padding:10px 12px 10px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.15))}
+[data-dir=ark] .mark{clip-path:polygon(50% 0,100% 100%,0 100%);background:#ececec;width:20px;height:18px}
+[data-dir=ark] .brand{font-family:var(--font-disp);font-weight:900;font-size:18px;letter-spacing:.1em}
+[data-dir=ark] .brand::after{content:"PRISM";font:600 10px "Saira Condensed",sans-serif;letter-spacing:.3em;color:#8a8a8a;margin-left:7px;vertical-align:2px}
+[data-dir=ark] .patch{font-family:var(--font-num);font-weight:700;font-size:12px;border:0;border-radius:0;background:#ececec;color:#111;line-height:18px;padding:0 6px}
+[data-dir=ark] .ibtn{border-radius:0;border:0;background:rgba(58,58,58,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);height:32px}
+[data-dir=ark] .ibtn:hover,[data-dir=ark] .ibtn[aria-expanded=true]{background:#ececec;color:#111}
+[data-dir=ark] .ibtn[aria-expanded=true] .dots i{box-shadow:0 0 0 1.5px #ececec}
+[data-dir=ark] .ibtn.sq{width:32px}
+
+/* ---------- 分頁：方塊，選中＝白底黑字＋藍色角標 */
+[data-dir=ark] .strip{padding:4px 12px 12px}
+[data-dir=ark] .seg{background:transparent;border:0;border-radius:0;padding:0;gap:3px}
+[data-dir=ark] .seg button{position:relative;border-radius:0;padding:5px 20px;background:rgba(58,58,58,.85);color:#c9c9c9;font-weight:700;letter-spacing:.1em}
+[data-dir=ark] .seg button[aria-selected=true]{background:#ececec;color:#111}
+[data-dir=ark] .seg button[aria-selected=true]::after{content:"";position:absolute;right:0;top:0;width:9px;height:9px;background:var(--ak-blue);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .state{font-family:var(--font-num);font-weight:600;font-size:12.5px;letter-spacing:.03em}
+[data-dir=ark] .state .lamp{border-radius:0;width:8px;height:8px;transform:rotate(45deg)}
+[data-dir=ark] .state.live .lamp{background:var(--ak-blue2);box-shadow:0 0 8px var(--ak-blue2)}
+
+/* ---------- 段落標題：「▸▸」＋漸層細線 */
+[data-dir=ark] .sec-h{align-items:center;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid transparent;
+  border-image:linear-gradient(90deg,#8a8a8a,rgba(138,138,138,0) 85%) 1}
+[data-dir=ark] .sec-h b{font-family:var(--font-disp);font-weight:700;font-size:13.5px;letter-spacing:.06em;color:#f3f3f3}
+[data-dir=ark] .sec-h b::after{content:"";display:inline-block;width:11px;height:7px;margin-left:7px;vertical-align:1px;background:#8a8a8a;
+  clip-path:polygon(0 0,45% 50%,0 100%,0 0,55% 0,100% 50%,55% 100%,55% 0)}
+[data-dir=ark] .sec-h .r{font-family:var(--font-num);font-weight:600;font-size:12px;letter-spacing:.03em}
+
+/* ---------- 主角卡：白色資訊方塊（像首頁作戰塊） */
+[data-dir=ark] .lead{--card:#ececec;background:var(--ak-dotsk),linear-gradient(100deg,#f4f4f4,#dedede);color:#111;border:0;border-radius:0;padding:12px 14px 14px;isolation:isolate;box-shadow:inset 0 -3px 0 var(--ak-or);overflow:hidden}
+[data-dir=ark] .lead::before{content:"OPERATOR";position:absolute;right:-2px;bottom:-12px;font:800 54px/1 "Saira Condensed",sans-serif;letter-spacing:-.01em;color:rgba(0,0,0,.045);pointer-events:none;z-index:-1}
+[data-dir=ark] .lead::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;background:var(--ak-blue);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .lead .face{border-radius:0;box-shadow:0 0 0 1px #111,3px 3px 0 #111}
+[data-dir=ark] .lead .ttl{font-family:var(--font-disp);font-weight:900;font-size:23px;letter-spacing:.02em;color:#111}
+[data-dir=ark] .lead .info{color:#555}
+[data-dir=ark] .lead .info b{color:#111;font-family:var(--font-num);font-weight:700;font-size:14px}
+[data-dir=ark] .big .v{font-family:var(--font-num);font-weight:700;font-size:32px;letter-spacing:-.01em;line-height:1}
+[data-dir=ark] .lead .big .v{color:#111}
+[data-dir=ark] .big .k{font-family:var(--font-num);font-weight:600;letter-spacing:.06em}
+[data-dir=ark] .lead .big .k{color:#555}
+[data-dir=ark] .lead .big .k::before{content:"";display:inline-block;width:0}
+[data-dir=ark] .lead .gold-v{color:#111;background:linear-gradient(#111,#111) 0 100%/100% 0 no-repeat}
+[data-dir=ark] .lead .big .gold-v + .k{display:inline-block;background:#111;color:#fff;padding:0 6px;font-size:10.5px;margin-top:3px}
+[data-dir=ark] .grade{width:26px;height:26px;min-width:26px;padding:0;border-radius:50%;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--ak-yel);font-family:var(--font-num);font-weight:700;font-size:14px}
+[data-dir=ark] .lead .grade{color:#111;background:#111;color:var(--ak-yel)}
+
+/* ---------- 海克斯格：方形技能圖示＋稀有度小三角 */
+[data-dir=ark] .aug .ic{position:relative;width:48px;height:48px;border-radius:0;padding:2px;background:#111;box-shadow:0 0 0 1px #6a6a6a}
+[data-dir=ark] .aug .ic::after{content:"";position:absolute;right:-1px;top:-1px;width:13px;height:13px;background:var(--rar,#888);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .aug .ic img{border-radius:0}
+[data-dir=ark] .aug.empty .ic{border:0;background:var(--ak-dots),rgba(40,40,40,.9);box-shadow:inset 0 0 0 1px #555;font-family:var(--font-num);font-weight:700;color:#8d8d8d;font-size:12px}
+[data-dir=ark] .aug.empty .ic::after{display:none}
+
+/* ---------- 裝備 */
+[data-dir=ark] .gear .s{border-radius:0;border:0;background:var(--ak-dots),#2b2b2b;box-shadow:inset 0 0 0 1px #4a4a4a}
+[data-dir=ark] .gear .s img{box-shadow:inset 0 0 0 1px #000}
+[data-dir=ark] .upnext{border-radius:0;border:0;background:linear-gradient(90deg,rgba(64,64,64,.92),rgba(38,38,38,.92));box-shadow:inset 0 -2px 0 var(--ak-or)}
+[data-dir=ark] .upnext img{border-radius:0;box-shadow:0 0 0 1px #777}
+[data-dir=ark] .upnext .n{font-weight:700}
+[data-dir=ark] .upnext .n small{color:var(--ak-yel)}
+[data-dir=ark] .meter{height:4px;border-radius:0;background:#5a5a5a;margin-top:7px}
+[data-dir=ark] .meter i{border-radius:0;background:linear-gradient(90deg,#ff6a00,#ffa13a)}
+[data-dir=ark] .upnext .gap{font-family:var(--font-num);font-weight:600}
+[data-dir=ark] .upnext .gap b{font-weight:700;font-size:16px}
+
+/* ---------- 選角 */
+[data-dir=ark] .bench .b{border-radius:0}
+[data-dir=ark] .bench .b img{border-radius:0;box-shadow:0 0 0 1px #6a6a6a}
+[data-dir=ark] .bench .b .w{font-family:var(--font-num)}
+[data-dir=ark] .bench .b.up{background:var(--ak-blue);border-color:var(--ak-blue);color:#fff}
+[data-dir=ark] .bench .b.up .w{color:#fff}
+[data-dir=ark] .note b{color:var(--ak-blue2)}
+
+/* ---------- 空狀態 */
+[data-dir=ark] .empty-st .glyph{clip-path:polygon(50% 0,100% 100%,0 100%);background:#ececec}
+[data-dir=ark] .empty-st .glyph::after{clip-path:polygon(50% 0,100% 100%,0 100%);inset:10px 10px 4px;background:#191919}
+[data-dir=ark] .empty-st h2{font-weight:900;letter-spacing:.06em}
+[data-dir=ark] .fact{border-radius:0;border:0;background:linear-gradient(90deg,rgba(70,70,70,.9),rgba(40,40,40,.9))}
+[data-dir=ark] .fact b{font-family:var(--font-num);font-weight:700}
+
+/* ---------- 英雄頁 */
+[data-dir=ark] .search{border-radius:0;border:0;background:rgba(58,58,58,.9);box-shadow:inset 0 -1px 0 #8a8a8a}
+[data-dir=ark] .search:focus{box-shadow:inset 0 -2px 0 var(--ak-blue2)}
+[data-dir=ark] .cg img{border-radius:0;box-shadow:0 0 0 1px #555}
+[data-dir=ark] .cg button:hover img{box-shadow:0 0 0 2px #ececec}
+[data-dir=ark] .crumb{border-radius:0;background:rgba(58,58,58,.85);color:#ddd;padding:4px 12px 4px 8px;font-weight:700}
+[data-dir=ark] .crumb:hover{background:#ececec;color:#111}
+[data-dir=ark] .rows{border:0;border-radius:0;background:transparent;gap:2px;overflow:visible}
+[data-dir=ark] .rw,[data-dir=ark] .combo,[data-dir=ark] .blog{background:linear-gradient(90deg,rgba(72,72,72,.92),rgba(36,36,36,.92) 70%)}
+[data-dir=ark] .rw+.rw,[data-dir=ark] .combo+.combo,[data-dir=ark] .blog+.blog{border-top:0}
+[data-dir=ark] .rw{padding:6px 12px 6px 6px}
+[data-dir=ark] .rw img{border-radius:0;box-shadow:0 0 0 1px var(--rar,#666)}
+[data-dir=ark] .rw .g{font-family:var(--font-num);font-weight:600;font-size:12px}
+[data-dir=ark] .rw .w,[data-dir=ark] .combo .w{font-family:var(--font-num);font-weight:700;font-size:16px}
+[data-dir=ark] .rw:first-child{background:linear-gradient(90deg,var(--ak-blue),rgba(0,152,220,.55) 70%,rgba(0,152,220,.3))}
+[data-dir=ark] .rw:first-child .g{color:#d6efff}
+[data-dir=ark] .combo .ic img{border-radius:0;box-shadow:0 0 0 1px #222}
+[data-dir=ark] .blog:hover{background:#ececec;color:#111}
+[data-dir=ark] .path img{border-radius:0;box-shadow:0 0 0 1px #666}
+[data-dir=ark] .path .ar{color:#8a8a8a}
+[data-dir=ark] .keys span{border-radius:0;background:rgba(58,58,58,.9);font-family:var(--font-num);font-weight:700;color:#9a9a9a}
+[data-dir=ark] .keys span.Q{background:var(--ak-blue);color:#fff}
+[data-dir=ark] .keys span.R{box-shadow:inset 0 0 0 1.5px var(--ak-yel);color:var(--ak-yel)}
+
+/* ---------- 底列 */
+[data-dir=ark] .foot{border-top:0;background:linear-gradient(90deg,rgba(236,236,236,.96) 0 46px,rgba(30,30,30,.96) 46px);box-shadow:inset 0 1px 0 #444}
+[data-dir=ark] .foot svg{color:#111}
+[data-dir=ark] .foot.on svg{color:#111}
+[data-dir=ark] .foot .tx{padding-left:6px}
+[data-dir=ark] .foot .tx b{font-weight:700;letter-spacing:.04em}
+[data-dir=ark] .sw{width:40px;height:20px;border-radius:0;background:#4a4a4a}
+[data-dir=ark] .sw::after{border-radius:0;top:3px;left:3px;width:14px;height:14px;background:#9a9a9a}
+[data-dir=ark] .sw[aria-checked=true]{background:var(--ak-blue)}
+[data-dir=ark] .sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}
+[data-dir=ark] .row-sw .go{border-radius:0;background:var(--ak-blue);color:#fff}
+
+/* ---------- 彈出選單 */
+[data-dir=ark] .pop{--panel:#232323;--panel2:#333;color:#f3f3f3;border-radius:0;border:1px solid #555;background:var(--ak-dots),rgba(30,30,30,.98);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+[data-dir=ark] .pop-h{background:#ececec;color:#111;margin:0 0 6px;padding:9px 14px;position:relative}
+[data-dir=ark] .pop-h > span{font-weight:900;letter-spacing:.08em}
+[data-dir=ark] .pop-h small{color:#555}
+[data-dir=ark] .pop-h::after{content:"";position:absolute;right:0;bottom:-3px;left:0;height:3px;background:var(--ak-or)}
+[data-dir=ark] .grp{color:#cfcfcf;font-weight:700;display:flex;align-items:center;gap:6px}
+[data-dir=ark] .grp::after{content:"";width:11px;height:7px;background:#777;clip-path:polygon(0 0,45% 50%,0 100%,0 0,55% 0,100% 50%,55% 100%,55% 0)}
+[data-dir=ark] .pv-big{border-radius:0;border:1px solid #555}
+[data-dir=ark] .pv-mode{border-radius:0}
+[data-dir=ark] .pv-mode button{border-radius:0}
+[data-dir=ark] .pv-mode button[aria-selected=true]{background:#ececec}
+[data-dir=ark] .th{position:relative;border-radius:0;background:linear-gradient(90deg,rgba(70,70,70,.85),rgba(40,40,40,.85))}
+[data-dir=ark] .th:hover,[data-dir=ark] .th:focus-visible{background:#444;border-color:#777}
+[data-dir=ark] .th[aria-checked=true]{background:#ececec;color:#111;border-color:#ececec;font-weight:700}
+[data-dir=ark] .th[aria-checked=true]::after{content:"";position:absolute;right:0;top:0;width:9px;height:9px;background:var(--ak-blue);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .th[aria-checked=true] .dots i{box-shadow:0 0 0 1.5px #ececec,0 0 0 2.5px rgba(0,0,0,.3)}
+[data-dir=ark] .row-sw:hover{background:#333}
+[data-dir=ark] .pop .div{background:#444}
+[data-dir=ark] #themeMenu{scrollbar-color:#666 transparent}
+
+/* ================================================================ 浮層 */
+/* 卡片上方：白色作戰方塊；推薦＝藍色方塊 */
+[data-dir=ark] .co{border-radius:0;color:#111;isolation:isolate;padding:calc(var(--px)*10) calc(var(--px)*14) calc(var(--px)*12);
+  background:var(--ak-dotsk),linear-gradient(100deg,#f5f5f5,#dcdcdc);box-shadow:inset 0 calc(var(--px)*-4) 0 var(--ak-or),0 calc(var(--px)*6) calc(var(--px)*16) rgba(0,0,0,.5)}
+[data-dir=ark] .co::before{content:"TERMINAL";position:absolute;inset:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-left:calc(var(--px)*40);
+  font:800 calc(var(--px)*58)/.72 "Saira Condensed",sans-serif;letter-spacing:.02em;color:rgba(0,0,0,.05);pointer-events:none;z-index:-1}
+[data-dir=ark] .co .tier{font-family:var(--ak-cond);font-weight:800;font-size:calc(var(--px)*54);line-height:.9;width:calc(var(--px)*44);color:#111}
+[data-dir=ark] .co .k{color:#555;font-size:calc(var(--px)*13)}
+[data-dir=ark] .co .v{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*36);line-height:1;letter-spacing:-.01em}
+[data-dir=ark] .co .rank .num{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*20)}
+[data-dir=ark] .co .delta{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*14)}
+[data-dir=ark] .co .up{color:#138a3a} [data-dir=ark] .co .down{color:#d2301e}
+[data-dir=ark] .co.best{color:#fff;background:linear-gradient(100deg,#00a8f0,#0088c8);box-shadow:inset 0 calc(var(--px)*-4) 0 #fff,0 calc(var(--px)*6) calc(var(--px)*16) rgba(0,0,0,.5)}
+[data-dir=ark] .co.best::before{color:rgba(255,255,255,.1)}
+[data-dir=ark] .co.best .tier{color:#fff}
+[data-dir=ark] .co.best .k{color:#d8f1ff}
+[data-dir=ark] .co.best .up{color:#fff} [data-dir=ark] .co.best .down{color:#ffd6cf}
+[data-dir=ark] .co .pick-tag{position:absolute;left:0;top:calc(var(--px)*-21);height:calc(var(--px)*21);line-height:calc(var(--px)*21);background:#111;color:#fff;font-size:calc(var(--px)*12.5);font-weight:700;padding:0 calc(var(--px)*10);letter-spacing:.14em;box-shadow:inset 0 calc(var(--px)*-2) 0 var(--ak-blue2)}
+[data-dir=ark] .co .pick-tag::after{content:" BEST";font-family:var(--ak-cond);font-weight:600;color:var(--ak-yel);letter-spacing:.12em}
+[data-dir=ark] .card-ring.best{border:calc(var(--px)*4) solid var(--ak-blue2);box-shadow:0 0 0 calc(var(--px)*2) #fff,0 0 calc(var(--px)*24) rgba(0,180,255,.55)}
+[data-dir=ark] .card-ring.best::before,[data-dir=ark] .card-ring.best::after{content:"";position:absolute;width:calc(var(--px)*26);height:calc(var(--px)*26);background:var(--ak-blue2)}
+[data-dir=ark] .card-ring.best::before{right:calc(var(--px)*-4);top:calc(var(--px)*-4);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .card-ring.best::after{left:calc(var(--px)*-4);bottom:calc(var(--px)*-4);clip-path:polygon(0 0,0 100%,100% 100%)}
+
+/* 右側排名：深灰半透明＋白色標題塊 */
+[data-dir=ark] .side{border-radius:0;color:#f3f3f3;background:var(--ak-dots),rgba(28,28,28,.96);box-shadow:0 calc(var(--px)*8) calc(var(--px)*22) rgba(0,0,0,.5),inset 0 0 0 1px #444}
+[data-dir=ark] .side::after{content:"RANKING";position:absolute;right:calc(var(--px)*-6);bottom:calc(var(--px)*24);z-index:-1;font:800 calc(var(--px)*70)/1 "Saira Condensed",sans-serif;color:rgba(255,255,255,.04);pointer-events:none}
+[data-dir=ark] .side .hd{background:linear-gradient(100deg,#f4f4f4,#dcdcdc);color:#111;box-shadow:inset 0 calc(var(--px)*-3) 0 var(--ak-or);position:relative}
+[data-dir=ark] .side .hd::after{content:"";position:absolute;right:0;top:0;width:calc(var(--px)*12);height:calc(var(--px)*12);background:var(--ak-blue);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .side .hd img{box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 #111}
+[data-dir=ark] .side .hd .t{font-weight:900;font-size:calc(var(--px)*18);letter-spacing:.02em}
+[data-dir=ark] .side .hd .s{color:#555;font-family:var(--font-num);font-weight:600}
+[data-dir=ark] .tabs{padding:calc(var(--px)*10) calc(var(--px)*12) 0;gap:calc(var(--px)*3)}
+[data-dir=ark] .tabs span{background:rgba(70,70,70,.9);color:#ccc;font-weight:700;position:relative}
+[data-dir=ark] .tabs span.on{background:#ececec;color:#111}
+[data-dir=ark] .tabs span.on::after{content:"";position:absolute;right:0;top:0;width:calc(var(--px)*8);height:calc(var(--px)*8);background:var(--ak-blue);clip-path:polygon(0 0,100% 0,100% 100%)}
+[data-dir=ark] .filter{color:#9c9c9c;font-weight:700}
+[data-dir=ark] .filter .chip{border:0;background:#111;color:#fff;font-weight:700}
+[data-dir=ark] .filter .chip.on{color:#111;background:var(--rar,#ececec)}
+[data-dir=ark] .list{padding:0 calc(var(--px)*10) calc(var(--px)*10);display:grid;gap:calc(var(--px)*2)}
+[data-dir=ark] .li{background:linear-gradient(90deg,rgba(72,72,72,.95),rgba(36,36,36,.95) 75%);padding:calc(var(--px)*5) calc(var(--px)*10) calc(var(--px)*5) calc(var(--px)*5)}
+[data-dir=ark] .li img{border-radius:0;box-shadow:0 0 0 1px var(--rar)}
+[data-dir=ark] .li .n{font-weight:700}
+[data-dir=ark] .li .n small{color:#a5a5a5;font-weight:500}
+[data-dir=ark] .li .w{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*18)}
+[data-dir=ark] .li.offer{background:linear-gradient(90deg,#00a2ea,rgba(0,136,200,.75) 75%)}
+[data-dir=ark] .li.offer .n small{color:#e0f4ff}
+[data-dir=ark] .li .tag{color:#fff}
+[data-dir=ark] .li.gone{opacity:.38}
+[data-dir=ark] .side .ft{border-top:0;font-family:var(--ak-cond);font-weight:600;letter-spacing:.14em;color:#8a8a8a}
+
+/* 對局小浮窗 */
+[data-dir=ark] .mini{border-radius:0;color:#f3f3f3;background:var(--ak-dots),rgba(28,28,28,.95);box-shadow:0 calc(var(--px)*6) calc(var(--px)*16) rgba(0,0,0,.5),inset 0 0 0 1px #444,inset calc(var(--px)*3) 0 0 #ececec}
+[data-dir=ark] .mini .sec+.sec{border-top:1px solid #3c3c3c}
+[data-dir=ark] .mini .lbl{color:#f3f3f3;font-weight:700;font-size:calc(var(--px)*12);display:flex;align-items:center;gap:calc(var(--px)*6)}
+[data-dir=ark] .mini .lbl::after{content:"";width:calc(var(--px)*11);height:calc(var(--px)*7);background:#8a8a8a;clip-path:polygon(0 0,45% 50%,0 100%,0 0,55% 0,100% 50%,55% 100%,55% 0)}
+[data-dir=ark] .mini .augs img{border-radius:0;box-shadow:0 0 0 1px var(--rar)}
+[data-dir=ark] .mini .augs .empty{border-radius:0;box-shadow:inset 0 0 0 1px #555;background:rgba(50,50,50,.9);color:#9a9a9a;font-family:var(--font-num);font-weight:700}
+[data-dir=ark] .mini .next img{box-shadow:0 0 0 1px #777}
+[data-dir=ark] .mini .next b{font-weight:900}
+[data-dir=ark] .mini .num{font-family:var(--font-num);font-weight:700;color:var(--ak-yel)}
+[data-dir=ark] .bar{height:calc(var(--px)*4);background:#5a5a5a}
+[data-dir=ark] .bar i{background:linear-gradient(90deg,#ff6a00,#ffa13a)}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>稜鏡 選角浮層</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="tm.css">
+<link rel="stylesheet" href="rs.css">
+<!--THEME-ASSETS-->
+</head>
+<body class="ovl" data-dir="__THEME__">
+<div class="stage prod" id="stage"></div>
+<script src="common.js"></script>
+<script>
+// 英雄聯盟客戶端畫面上的近期戰績（只顯示、點擊穿透）：
+// - 選角：左邊一列一位隊友，放在每一列右半邊。實測客戶端 1920x1080：第一列 y=142、每列 120 高、列的底圖到 x=490
+// - 組隊房間：5 面旗幟（自己在中間），放在旗幟上半部的空白處。旗幟中心 x=788±294.5、上緣約 y=190；
+//   誰站哪一面是讀畫面上的名字對出來的（slot），對不到的人不顯示
+const { esc } = Prism;
+const stage = document.getElementById("stage");
+const CS = { top: 142, row: 120, left: 338, right: 486, h: 96 };
+const LB = { cx: 788, pitch: 294.5, w: 250, top: 192, h: 126 };
+const DEMO = new URLSearchParams(location.search).has("demo");
+let lastH = null;
+
+function card(p, who) {
+  return p.hidden ? "" : Prism.rsCard(p, { short: true, who });
+}
+
+function render(v) {
+  const r = v && v.roster;
+  let h = "";
+  if (r && r.stage === "champselect") {
+    const u = innerWidth / 1920;
+    h = `<div style="--u:${(u * 0.62).toFixed(4)}px">` + r.teams[0].map((p, i) => {
+      const body = card(p);
+      if (!body) return "";
+      const top = (CS.top + CS.row * i + (CS.row - CS.h) / 2) * u;
+      return `<div class="ov rs-card rs-cs${p.me ? " rs-me" : ""}" style="left:${CS.left * u}px;top:${top}px;width:${(CS.right - CS.left) * u}px;height:${CS.h * u}px">${body}</div>`;
+    }).join("") + `</div>`;
+  } else if (r && r.stage === "lobby") {
+    const u = innerWidth / 1920;
+    h = `<div style="--u:${(u * 0.72).toFixed(4)}px">` + r.teams[0].filter(p => p.slot != null).map(p => {
+      const cx = (LB.cx + LB.pitch * (p.slot - 2)) * u;
+      return `<div class="ov rs-card rs-cs rs-lb${p.me ? " rs-me" : ""}" style="left:${cx - LB.w * u / 2}px;top:${LB.top * u}px;width:${LB.w * u}px;height:${LB.h * u}px">
+${card(p, true)}</div>`;
+    }).join("") + `</div>`;
+  }
+  if (DEMO) document.body.style.background = `#000 url(_test/${r && r.stage === "lobby" ? "lobby" : "champselect"}.jpg) 0 0/100% 100% no-repeat`;
+  if (h !== lastH) { stage.innerHTML = h; lastH = h; }
+}
+addEventListener("resize", () => { lastH = null; Prism.view && render(Prism.view); });
+Prism.on(render);
+Prism.connect("client");
+</script>
+</body>
+</html>

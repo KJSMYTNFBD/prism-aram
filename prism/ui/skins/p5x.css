@@ -1,0 +1,261 @@
+/* ============================================================
+   P5X 女神異聞錄：夜幕魅影 — 手遊化的怪盜介面
+   白色斜切卡片＋黑色粗框＋紅色大色塊；黃色重點條、紙膠帶貼紙標籤、
+   斜體粗數字；版面比 P5R 整齊，只在名字上留一點剪報字
+   ============================================================ */
+[data-dir=p5x] .prod{
+  --bg:#f3f0ea;--panel:#ffffff;--panel2:#ece8e0;--line:#111;--line2:#cfc8bc;
+  --ink:#111;--mute:#5d5a55;--accent:#e50012;--accent-ink:#fff;--good:#00a8c8;--bad:#e50012;
+  --gold:#c98a00;--silver:#7c8894;--prism:#c2189c;
+  --font-body:"Noto Sans TC",system-ui,sans-serif;
+  --font-num:"Montserrat","Noto Sans TC",sans-serif;
+  --font-disp:"Noto Sans TC",sans-serif;
+  --fx-chars:1;
+  --x-red:#e50012;--x-yel:#ffe500;--x-cyan:#22d3ee;
+  --x-cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  --x-dots:radial-gradient(circle,rgba(229,0,18,.22) 1.2px,transparent 1.7px) 0 0/7px 7px;
+}
+[data-dir=p5x] .shell{
+  --fill:#e50012;--fill-ink:#fff;--rad:0px;--rad-s:0px;--edge:2px solid #111;--sec-gap:20px;--card:#fff;
+  background:#f3f0ea}
+/* 網點只留在右上角，其他地方是乾淨的紙 */
+[data-dir=p5x] .shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(162deg,transparent 0 76%,#e50012 76% 77.2%,transparent 77.2% 79%,#e50012 79%),
+  radial-gradient(70% 34% at 100% 4%,transparent 0 99%,#f3f0ea 100%),
+  radial-gradient(circle,rgba(229,0,18,.3) 1.3px,transparent 1.8px) 0 0/7px 7px,#f3f0ea}
+
+/* 名字類標題：一部分字貼在黑框裡（比 P5R 收斂） */
+[data-dir=p5x] .ch{display:inline-block;font-synthesis:none}
+[data-dir=p5x] .ch:nth-child(3n+1){background:#111;color:#fff;padding:0 .12em;margin:0 .06em 0 0;transform:rotate(-5deg) scale(1.08);box-shadow:2px 2px 0 var(--x-red)}
+[data-dir=p5x] .ch:nth-child(3n+2){transform:translateY(1px)}
+[data-dir=p5x] .ch:nth-child(3n){transform:rotate(3deg) translateY(-1px)}
+/* 數字不拆花樣 */
+[data-dir=p5x] :is(.co .v,.lead .big .v,.co .tier) .ch{background:none;color:inherit;padding:0;margin:0;transform:none;box-shadow:none}
+
+/* ---------------------------------------------------- 頂列：黑帶＋紅斜線 */
+[data-dir=p5x] .top{background:#111;color:#fff;padding:11px 14px;position:relative;box-shadow:0 4px 0 var(--x-red)}
+[data-dir=p5x] .top::after{content:"PHANTOM X";position:absolute;right:112px;bottom:-15px;font:italic 900 10px/1 "Montserrat",sans-serif;letter-spacing:.18em;color:#fff;background:#111;padding:2px 6px;transform:skewX(-14deg)}
+[data-dir=p5x] .mark{width:26px;height:26px;clip-path:none;background:none;position:relative}
+[data-dir=p5x] .mark::before{content:"";position:absolute;inset:3px 0;background:#fff;
+  clip-path:polygon(0 18%,40% 30%,50% 46%,60% 30%,100% 18%,94% 58%,68% 82%,52% 64%,48% 64%,32% 82%,6% 58%)}
+[data-dir=p5x] .mark::after{content:"";position:absolute;inset:3px 0;background:var(--x-red);
+  clip-path:polygon(16% 44%,34% 42%,40% 54%,22% 58%,60% 54%,66% 42%,84% 44%,78% 58%,60% 54%,40% 54%)}
+[data-dir=p5x] .brand{font-size:19px;color:#fff;letter-spacing:.02em}
+[data-dir=p5x] .brand .ch:nth-child(3n+1){background:#fff;color:#111}
+[data-dir=p5x] .patch{border:0;border-radius:0;background:var(--x-red);color:#fff;font:italic 800 12px/20px "Montserrat",sans-serif;padding:0 8px;transform:skewX(-14deg)}
+[data-dir=p5x] .ibtn{border:2px solid #fff;border-radius:0;background:#111;color:#fff;font-weight:700;clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 9px) 100%,0 100%)}
+[data-dir=p5x] .ibtn:hover,[data-dir=p5x] .ibtn[aria-expanded=true]{background:var(--x-red);border-color:#fff}
+[data-dir=p5x] .dots i{border-radius:0;transform:skewX(-14deg);box-shadow:0 0 0 1.5px #fff}
+
+/* ---------------------------------------------------- 分頁＋狀態 */
+[data-dir=p5x] .strip{padding:16px 14px 12px}
+[data-dir=p5x] .seg{background:transparent;border:0;padding:0;gap:0}
+[data-dir=p5x] .seg button{border-radius:0;background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111;padding:5px 18px;font:italic 900 14px/1.3 "Noto Sans TC",sans-serif;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);margin-right:-6px}
+[data-dir=p5x] .seg button:hover{color:var(--x-red)}
+[data-dir=p5x] .seg button[aria-selected=true]{background:#111;color:#fff;box-shadow:inset 0 -4px 0 var(--x-red)}
+[data-dir=p5x] .state{background:#fff;color:#111;border:2px solid #111;padding:2px 10px;font-weight:700;transform:skewX(-12deg)}
+[data-dir=p5x] .state > *{transform:skewX(12deg)}
+[data-dir=p5x] .state .lamp{border-radius:0;width:8px;height:8px;transform:rotate(45deg)}
+[data-dir=p5x] .state.live .lamp{background:var(--x-red);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--x-red)}
+
+/* ---------------------------------------------------- 段落標題：黑色斜標籤＋紅細線 */
+[data-dir=p5x] .sec-h{align-items:center;gap:0;margin-bottom:10px;color:#111}
+[data-dir=p5x] .sec-h b{background:#111;color:#fff;font-size:14px;font-weight:900;padding:2px 16px 2px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);letter-spacing:.06em}
+[data-dir=p5x] .sec-h b .ch:nth-child(3n+1){background:var(--x-red);box-shadow:none;transform:rotate(-4deg)}
+[data-dir=p5x] .sec-h::after{content:"";flex:1;height:2px;background:#111;margin-left:-4px;order:1}
+[data-dir=p5x] .sec-h .r{order:2;margin-left:8px;font:italic 800 11.5px/1 "Montserrat","Noto Sans TC",sans-serif;color:#111;background:var(--x-yel);padding:3px 8px;transform:skewX(-12deg)}
+
+/* ---------------------------------------------------- 主角卡：白卡黑框，紅色大色塊在右側 */
+[data-dir=p5x] .lead{border:3px solid #111;border-radius:0;padding:14px;isolation:isolate;overflow:hidden;
+  background:linear-gradient(115deg,#fff 0 64%,#111 64% 65.2%,var(--x-red) 65.2%);box-shadow:6px 6px 0 #111}
+[data-dir=p5x] .lead::before{content:"";position:absolute;right:0;top:0;bottom:0;width:38%;z-index:-1;
+  background:radial-gradient(circle,rgba(0,0,0,.22) 1.3px,transparent 1.9px) 0 0/6px 6px}
+[data-dir=p5x] .lead::after{content:"TARGET";position:absolute;left:-3px;top:-3px;background:var(--x-yel);color:#111;font:italic 900 9px/1 "Montserrat",sans-serif;letter-spacing:.16em;padding:3px 8px 3px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+[data-dir=p5x] .lead .face{border-radius:0;border:3px solid #111;width:60px;height:60px;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);margin-top:6px}
+[data-dir=p5x] .lead .ttl{font-size:22px;color:#111;line-height:1.25}
+[data-dir=p5x] .lead .info{color:#555;font-weight:700}
+[data-dir=p5x] .lead .info b{color:#111;font:italic 800 13.5px/1 "Montserrat",sans-serif}
+[data-dir=p5x] .big{position:relative;z-index:1}
+[data-dir=p5x] .big .v{font:italic 900 28px/1.05 "Montserrat",sans-serif;color:#fff;text-shadow:3px 3px 0 #111;letter-spacing:-.01em}
+[data-dir=p5x] .big .v.gold-v{color:var(--x-yel)}
+[data-dir=p5x] .big .k{color:#fff;font-weight:900}
+[data-dir=p5x] .grade{border-radius:0;background:var(--x-yel);color:#111;font:italic 900 13px/1 "Montserrat",sans-serif;transform:skewX(-12deg);box-shadow:2px 2px 0 #111}
+
+/* ---------------------------------------------------- 海克斯格：白色斜切卡 */
+[data-dir=p5x] .slots{gap:8px}
+[data-dir=p5x] .aug{background:#fff;border:2px solid #111;padding:8px 2px 6px;gap:6px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);position:relative}
+[data-dir=p5x] .aug::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rar,#111)}
+[data-dir=p5x] .aug .ic{width:46px;height:46px;border-radius:0;padding:0;background:#111;box-shadow:0 0 0 2px #111,3px 3px 0 2px var(--rar,#111)}
+[data-dir=p5x] .aug .ic img{border-radius:0}
+[data-dir=p5x] .aug .t{font-weight:900;color:#111;padding:0 4px}
+[data-dir=p5x] .aug.empty{background:repeating-linear-gradient(-45deg,#f3f0ea 0 6px,#e7e2d8 6px 12px);border-style:dashed}
+[data-dir=p5x] .aug.empty::before{display:none}
+[data-dir=p5x] .aug.empty .ic{border:0;background:#fff;box-shadow:0 0 0 2px #111;color:#111;font:italic 800 12px/1 "Montserrat","Noto Sans TC",sans-serif}
+[data-dir=p5x] .aug.empty .t{color:#777}
+
+/* ---------------------------------------------------- 裝備 */
+[data-dir=p5x] .gear .s{border-radius:0;border:2px solid #111;background:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+[data-dir=p5x] .gear .s:empty{background:repeating-linear-gradient(-45deg,#fff 0 5px,#ece8e0 5px 10px)}
+[data-dir=p5x] .upnext{border-radius:0;border:3px solid #111;background:#fff;box-shadow:5px 5px 0 var(--x-red);margin-top:12px}
+[data-dir=p5x] .upnext img{border-radius:0;border:2px solid #111}
+[data-dir=p5x] .upnext .n{font-weight:900}
+[data-dir=p5x] .upnext .n small{color:#111;font-weight:700;background:var(--x-yel);padding:0 5px;transform:skewX(-10deg);display:inline-block}
+[data-dir=p5x] .meter{border-radius:0;height:8px;background:#111;transform:skewX(-24deg);margin-top:6px}
+[data-dir=p5x] .meter i{border-radius:0;background:linear-gradient(90deg,var(--x-red),#ff3b4c)}
+[data-dir=p5x] .upnext .gap{color:#555;font-weight:700}
+[data-dir=p5x] .upnext .gap b{font:italic 900 19px/1 "Montserrat",sans-serif;color:var(--x-red)}
+
+/* ---------------------------------------------------- 選角板凳 */
+[data-dir=p5x] .bench .b{border-radius:0;background:#fff;border:2px solid #111;font-weight:700;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+[data-dir=p5x] .bench .b img{border-radius:0;border:2px solid #111}
+[data-dir=p5x] .bench .b .w{font:italic 800 12.5px/1.2 "Montserrat",sans-serif}
+[data-dir=p5x] .bench .b.up{background:var(--x-red);color:#fff;border-color:#111;position:relative}
+[data-dir=p5x] .bench .b.up .w{color:var(--x-yel);text-shadow:1px 1px 0 #111}
+[data-dir=p5x] .bench .b.up::before{content:"1ST";position:absolute;left:0;top:0;background:#111;color:#fff;font:italic 900 9px/1 "Montserrat",sans-serif;padding:2px 5px 2px 3px}
+[data-dir=p5x] .note{color:#333;font-weight:700;border-left:5px solid var(--x-red);background:#fff;padding:7px 10px;margin-top:10px;box-shadow:inset 0 0 0 1px #111}
+[data-dir=p5x] .note b{color:#fff;background:#111;padding:0 4px}
+
+/* ---------------------------------------------------- 空狀態：預告信 */
+[data-dir=p5x] .empty-st{position:relative}
+[data-dir=p5x] .empty-st .glyph{width:52px;height:52px;clip-path:none;background:#111;transform:rotate(-8deg);box-shadow:4px 4px 0 var(--x-red)}
+[data-dir=p5x] .empty-st .glyph::after{inset:12px 8px;clip-path:polygon(0 18%,40% 30%,50% 46%,60% 30%,100% 18%,94% 58%,68% 82%,52% 64%,48% 64%,32% 82%,6% 58%);background:#fff}
+[data-dir=p5x] .empty-st h2{font-size:21px;font-weight:900;color:#111;display:inline-block;border-bottom:4px solid var(--x-red);padding-bottom:2px}
+[data-dir=p5x] .empty-st p{color:#444;font-weight:500}
+[data-dir=p5x] .fact{border-radius:0;border:2px solid #111;background:#fff;font-weight:700;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+[data-dir=p5x] .fact span{color:#555}
+[data-dir=p5x] .fact b{font:italic 800 13px/1.2 "Montserrat",sans-serif;color:var(--x-red)}
+
+/* ---------------------------------------------------- 英雄頁 */
+[data-dir=p5x] .crumb{color:#111;font-weight:900;background:#fff;border:2px solid #111;padding:1px 10px;transform:skewX(-12deg)}
+[data-dir=p5x] .crumb:hover{background:#111;color:#fff}
+[data-dir=p5x] .search{border-radius:0;border:3px solid #111;background:#fff;color:#111;font-weight:700;box-shadow:4px 4px 0 var(--x-red);clip-path:none}
+[data-dir=p5x] .search::placeholder{color:#888}
+[data-dir=p5x] .search:focus{border-color:var(--x-red)}
+[data-dir=p5x] .cg button{color:#222;font-weight:700}
+[data-dir=p5x] .cg img{border-radius:0;border:2px solid #111;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+[data-dir=p5x] .cg button:hover{color:var(--x-red)}
+[data-dir=p5x] .cg button:hover img{border-color:var(--x-red)}
+[data-dir=p5x] .rows{border-radius:0;border:3px solid #111;background:#fff;box-shadow:5px 5px 0 #111}
+[data-dir=p5x] .rw{font-weight:700;position:relative}
+[data-dir=p5x] .rw+.rw,[data-dir=p5x] .combo+.combo,[data-dir=p5x] .blog+.blog{border-top:1px solid #d8d2c6}
+[data-dir=p5x] .rw img{border-radius:0;box-shadow:0 0 0 2px var(--rar,#111)}
+[data-dir=p5x] .rw .g{color:#6a665f;font-weight:500}
+[data-dir=p5x] .rw .w{font:italic 900 15px/1 "Montserrat",sans-serif}
+[data-dir=p5x] .rw:first-child{background:linear-gradient(100deg,var(--x-red) 0 88%,#111 88% 89.5%,var(--x-red) 89.5%);color:#fff}
+[data-dir=p5x] .rw:first-child .g{color:#ffd6d9}
+[data-dir=p5x] .rw:first-child .w{color:var(--x-yel);text-shadow:2px 2px 0 #111}
+[data-dir=p5x] .rw:hover{background:#ffe9eb}
+[data-dir=p5x] .combo{font-weight:700}
+[data-dir=p5x] .combo .ic img{border-radius:0;box-shadow:0 0 0 2px #111}
+[data-dir=p5x] .combo .w{font:italic 900 14px/1 "Montserrat",sans-serif;color:var(--x-red)}
+[data-dir=p5x] .path img{border-radius:0;border:2px solid #111;box-shadow:3px 3px 0 var(--x-red)}
+[data-dir=p5x] .path .ar{color:var(--x-red);font:italic 900 22px/1 "Montserrat",sans-serif}
+[data-dir=p5x] .keys span{border-radius:0;background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #111;font:italic 900 12px/1 "Montserrat",sans-serif;transform:skewX(-10deg)}
+[data-dir=p5x] .keys span.Q{background:var(--x-red);color:#fff;box-shadow:inset 0 0 0 1.5px #111}
+[data-dir=p5x] .keys span.R{background:#111;color:var(--x-yel);box-shadow:none}
+[data-dir=p5x] .blog{color:#111;font-weight:700}
+[data-dir=p5x] .blog:hover{background:#111;color:#fff}
+
+/* ---------------------------------------------------- 底列 */
+[data-dir=p5x] .foot{background:#111;color:#fff;border-top:4px solid var(--x-red)}
+[data-dir=p5x] .foot svg{color:#fff}
+[data-dir=p5x] .foot.on svg{color:var(--x-cyan)}
+[data-dir=p5x] .foot .tx b{font-weight:900}
+[data-dir=p5x] .foot .tx span{color:#bbb}
+[data-dir=p5x] .sw{border-radius:0;background:#444;box-shadow:inset 0 0 0 2px #fff;transform:skewX(-12deg)}
+[data-dir=p5x] .sw::after{border-radius:0;background:#fff}
+[data-dir=p5x] .sw[aria-checked=true]{background:var(--x-red)}
+[data-dir=p5x] .sw[aria-checked=true]::after{background:#fff}
+
+/* ---------------------------------------------------- 彈出選單：白卡黑框 */
+[data-dir=p5x] .pop{border-radius:0;border:3px solid #111;background:#fff;box-shadow:8px 8px 0 var(--x-red),0 20px 50px rgba(0,0,0,.35)}
+[data-dir=p5x] .pop-h{background:#111;color:#fff;padding:10px 14px;margin-bottom:6px;border-bottom:4px solid var(--x-red)}
+[data-dir=p5x] .pop-h small{color:#ddd}
+[data-dir=p5x] .grp{color:#111;font-size:12px;font-weight:900;display:flex;align-items:center;gap:8px;padding-top:10px}
+[data-dir=p5x] .grp::after{content:"";flex:1;height:2px;background:#111}
+[data-dir=p5x] .th{border-radius:0;font-weight:700;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+[data-dir=p5x] .th:hover,[data-dir=p5x] .th:focus-visible{background:#111;color:#fff;border-color:#111}
+[data-dir=p5x] .th[aria-checked=true]{border-color:#111;background:var(--x-red);color:#fff}
+[data-dir=p5x] .th .dots i{box-shadow:0 0 0 1.5px #111}
+[data-dir=p5x] .pv-big{border-radius:0;border:3px solid #111}
+[data-dir=p5x] .pv-mode{border-radius:0}
+[data-dir=p5x] .pv-mode button{border-radius:0}
+[data-dir=p5x] .pv-mode button[aria-selected=true]{background:var(--x-red);color:#fff}
+[data-dir=p5x] .row-sw{font-weight:700}
+[data-dir=p5x] .row-sw:hover{background:#f3f0ea;box-shadow:inset 5px 0 0 var(--x-red)}
+[data-dir=p5x] .row-sw .tx small{color:#666}
+[data-dir=p5x] .row-sw .go{background:var(--x-red);color:#fff;font-weight:900;padding:2px 10px;transform:skewX(-12deg);box-shadow:2px 2px 0 #111}
+[data-dir=p5x] .pop .div{height:2px;background:#111}
+[data-dir=p5x] .pop .fine{color:#666}
+[data-dir=p5x] .main{scrollbar-color:#111 transparent}
+
+/* ====================================================================== 浮層 */
+/* 卡片結論：白色斜切卡，黑色粗框；推薦卡整張變紅並貼上預告信貼紙 */
+[data-dir=p5x] .co{background:#fff;color:#111;border:calc(var(--px)*4) solid #111;box-shadow:calc(var(--px)*7) calc(var(--px)*7) 0 #111;
+  isolation:isolate;padding:calc(var(--px)*12) calc(var(--px)*14) calc(var(--px)*12) 0;gap:calc(var(--px)*12)}
+[data-dir=p5x] .co::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--px)*74);background:#111;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);z-index:-1}
+[data-dir=p5x] .co .tier{font:italic 900 calc(var(--px)*46)/1 "Montserrat",sans-serif;color:#fff;width:calc(var(--px)*64);text-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--x-red)}
+[data-dir=p5x] .co .k{color:#555;font-weight:700;font-size:calc(var(--px)*13);white-space:nowrap}
+[data-dir=p5x] .co .v{font:italic 900 calc(var(--px)*30)/1.1 "Montserrat",sans-serif;color:#111}
+[data-dir=p5x] .co .rank > .num{font:italic 900 calc(var(--px)*22)/1.1 "Montserrat",sans-serif!important}
+[data-dir=p5x] .co .rank > .num .k{font-style:normal}
+[data-dir=p5x] .co .delta{font:italic 800 calc(var(--px)*13)/1.3 "Montserrat","Noto Sans TC",sans-serif;white-space:nowrap}
+[data-dir=p5x] .co .up{color:#008fb0}
+[data-dir=p5x] .co .down{color:var(--x-red)}
+[data-dir=p5x] .co.best{background:var(--x-red);color:#fff}
+[data-dir=p5x] .co.best .k{color:#ffe0e2}
+[data-dir=p5x] .co.best .v{color:#fff;text-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 #111}
+[data-dir=p5x] .co.best .tier{color:var(--x-yel);text-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--x-red)}
+[data-dir=p5x] .co.best .up{color:var(--x-yel)}
+[data-dir=p5x] .co.best .down{color:#fff}
+[data-dir=p5x] .co.sheen::after{z-index:2}
+[data-dir=p5x] .co .pick-tag{position:absolute;top:calc(var(--px)*-34);left:calc(var(--px)*40);z-index:3;background:var(--x-yel);color:#111;font:900 calc(var(--px)*15)/1 "Noto Sans TC",sans-serif;
+  padding:calc(var(--px)*5) calc(var(--px)*12) calc(var(--px)*5) calc(var(--px)*10);border:calc(var(--px)*3) solid #111;transform:rotate(4deg);box-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 #111}
+[data-dir=p5x] .co .pick-tag::before{content:"CALLING CARD ";font:italic 900 calc(var(--px)*10)/1 "Montserrat",sans-serif;letter-spacing:.08em;margin-right:calc(var(--px)*4)}
+[data-dir=p5x] .card-ring.best{border:calc(var(--px)*6) solid var(--x-red);outline:calc(var(--px)*3) solid #111;outline-offset:0;box-shadow:0 0 0 calc(var(--px)*9) #fff,0 0 0 calc(var(--px)*12) #111}
+[data-dir=p5x] .card-ring.best::after{content:"BEST";position:absolute;left:calc(var(--px)*-12);bottom:calc(var(--px)*36);background:#111;color:#fff;font:italic 900 calc(var(--px)*22)/1 "Montserrat",sans-serif;
+  padding:calc(var(--px)*6) calc(var(--px)*16) calc(var(--px)*6) calc(var(--px)*10);clip-path:polygon(0 0,100% 0,calc(100% - calc(var(--px)*12)) 100%,0 100%);box-shadow:none;border-bottom:calc(var(--px)*4) solid var(--x-red)}
+
+/* 右側排名：白卡黑框，黑色表頭、紅色斜條 */
+[data-dir=p5x] .side{background:#fff;color:#111;border:calc(var(--px)*4) solid #111;box-shadow:calc(var(--px)*8) calc(var(--px)*8) 0 var(--x-red)}
+[data-dir=p5x] .side .hd{background:linear-gradient(110deg,#111 0 80%,var(--x-red) 80%);color:#fff;padding:calc(var(--px)*12) calc(var(--px)*14)}
+[data-dir=p5x] .side .hd img{border:calc(var(--px)*2) solid #fff}
+[data-dir=p5x] .side .hd .t{font-size:calc(var(--px)*18);font-weight:900}
+[data-dir=p5x] .side .hd .t .ch:nth-child(3n+1){background:#fff;color:#111}
+[data-dir=p5x] .side .hd .s{color:#ccc}
+[data-dir=p5x] .tabs{padding:calc(var(--px)*10) calc(var(--px)*14) 0;border-bottom:calc(var(--px)*3) solid #111}
+[data-dir=p5x] .tabs span{color:#555;font-weight:700}
+[data-dir=p5x] .tabs span.on{background:#111;color:#fff;clip-path:polygon(calc(var(--px)*8) 0,100% 0,calc(100% - calc(var(--px)*8)) 100%,0 100%);box-shadow:inset 0 calc(var(--px)*-4) 0 var(--x-red)}
+[data-dir=p5x] .filter{color:#555;font-weight:700}
+[data-dir=p5x] .filter .chip{border:calc(var(--px)*2) solid #111;border-radius:0;transform:skewX(-12deg)}
+[data-dir=p5x] .filter .chip.on{background:var(--rar,#111);color:#fff;border-color:#111;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+[data-dir=p5x] .li{font-weight:700}
+[data-dir=p5x] .li + .li{border-top:1px solid #e2ddd3}
+[data-dir=p5x] .li img{border-radius:0;box-shadow:0 0 0 calc(var(--px)*2) var(--rar)}
+[data-dir=p5x] .li .n small{color:#6a665f;font-weight:500}
+[data-dir=p5x] .li .w{font:italic 900 calc(var(--px)*17)/1 "Montserrat",sans-serif}
+[data-dir=p5x] .li.offer{background:linear-gradient(100deg,var(--x-red) 0 86%,#111 86% 87.5%,var(--x-red) 87.5%);color:#fff}
+[data-dir=p5x] .li.offer .n small{color:#ffe0e2}
+[data-dir=p5x] .li.offer .w{color:var(--x-yel);text-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 #111}
+[data-dir=p5x] .li .tag{background:var(--x-yel);color:#111;padding:0 calc(var(--px)*5);font-weight:900;margin-left:calc(var(--px)*6)}
+[data-dir=p5x] .li.gone{opacity:.45}
+[data-dir=p5x] .li.gone .tag{background:#111;color:#fff}
+[data-dir=p5x] .side .ft{color:#666;border-top:calc(var(--px)*3) solid #111;font-weight:700}
+
+/* 對局小浮窗 */
+[data-dir=p5x] .mini{background:#fff;color:#111;border:calc(var(--px)*4) solid #111;box-shadow:calc(var(--px)*6) calc(var(--px)*6) 0 var(--x-red)}
+[data-dir=p5x] .mini .sec+.sec{border-top:calc(var(--px)*3) solid #111}
+[data-dir=p5x] .mini .lbl{background:#111;color:#fff;display:inline-block;padding:calc(var(--px)*2) calc(var(--px)*14) calc(var(--px)*2) calc(var(--px)*8);font-weight:900;font-size:calc(var(--px)*13);
+  clip-path:polygon(0 0,100% 0,calc(100% - calc(var(--px)*8)) 100%,0 100%);letter-spacing:.04em}
+[data-dir=p5x] .mini .lbl .ch:nth-child(3n+1){background:var(--x-red);box-shadow:none}
+[data-dir=p5x] .mini .augs img,[data-dir=p5x] .mini .augs .empty{border-radius:0}
+[data-dir=p5x] .mini .augs img{box-shadow:0 0 0 calc(var(--px)*2) #111,calc(var(--px)*3) calc(var(--px)*3) 0 calc(var(--px)*2) var(--rar,#111)}
+[data-dir=p5x] .mini .augs .empty{background:repeating-linear-gradient(-45deg,#fff 0 calc(var(--px)*4),#ece8e0 calc(var(--px)*4) calc(var(--px)*8));box-shadow:inset 0 0 0 calc(var(--px)*2) #111;color:#111;font:italic 800 calc(var(--px)*12)/1 "Montserrat","Noto Sans TC",sans-serif}
+[data-dir=p5x] .mini .next img{border:calc(var(--px)*2) solid #111}
+[data-dir=p5x] .mini .next b{font-weight:900;font-size:calc(var(--px)*16)}
+[data-dir=p5x] .mini .next .num{font:italic 800 calc(var(--px)*13)/1.4 "Montserrat","Noto Sans TC",sans-serif;color:#444}
+[data-dir=p5x] .bar{height:calc(var(--px)*8);background:#111;transform:skewX(-24deg)}
+[data-dir=p5x] .bar i{background:var(--x-red)}
+
+[data-dir=p5x] .ibtn{white-space:nowrap}

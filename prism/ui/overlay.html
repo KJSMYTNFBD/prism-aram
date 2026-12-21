@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>稜鏡 浮層</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="tm.css">
+<link rel="stylesheet" href="rs.css">
+<!--THEME-ASSETS-->
+</head>
+<body class="ovl" data-dir="__THEME__">
+<div class="stage prod" id="stage"></div>
+<script src="common.js"></script>
+<script src="skins.js"></script>
+<script>
+const { pct, esc, num, tm, an } = Prism;
+const stage = document.getElementById("stage");
+// 卡片幾何（以遊戲畫面高 H 為單位，實測 1920x1080 與 2560x1600）
+const RING = { dx: -0.1467, dy: -0.222, w: 0.2933, h: 0.483 }, GAP = 0.012;
+let lastKey = "", lastH = null;
+// ?demo=1：疊在遊戲截圖上（預覽圖、測試用）
+const DEMO = new URLSearchParams(location.search).has("demo");
+
+function cards(v, a, scale, H) {
+  const rn = { silver: "白銀", gold: "黃金", prismatic: "稜鏡" }[a.rarity] || "";
+  return a.offers.map((o, i) => {
+    const s = a.slots[i];
+    if (!o || !s) return "";
+    const left = (s.cx + RING.dx * H) * scale, ringTop = (s.cy + RING.dy * H) * scale, w = RING.w * H * scale;
+    return `<div class="card-ring ${o.best ? "best" : ""}${tm(o)}" style="left:${left}px;top:${ringTop}px;width:${w}px;height:${RING.h * H * scale}px"></div>
+      ${tm(o) ? `<div class="tm-ring${tm(o)}" style="left:${left}px;top:${ringTop}px;width:${w}px;height:${RING.h * H * scale}px"><s></s><i></i><i></i><i></i><i></i><i></i><i></i><b>質變</b></div>` : ""}
+      <div class="ov card-ov fade" style="left:${left}px;top:${ringTop - GAP * H * scale}px;width:${w}px"><div class="co ${o.best ? "best sheen" : ""} ${o.combo ? "combo-" + o.combo : ""}${tm(o)}" data-tier="${esc(o.tier)}">
+        <div class="tier">${esc(o.tier)}</div>
+        <div><div class="k">${o.combo ? `<span class="cn">${esc((v.game.champion || {}).name || "")}</span>的組合` : `<span class="cn">${rn}海克斯</span>選取率`}<span class="pick-tag">參考</span></div><div class="v ${o.combo ? "" : "num"}">${esc(o.tierWord)}</div></div>
+        <div class="rank">${o.combo && o.pr != null ? `<div class="k">選取率</div><div class="num" style="font-weight:700">${o.pr.toFixed(1)}%</div>` : o.prRank ? `<div class="k">第 ${o.prRank} 名</div><div class="k rk-tot">共 ${o.prTotal} 個</div>` : ""}</div>
+      </div></div>`;
+  }).join("");
+}
+
+function side(v, a, scale, H, W) {
+  if (!a.side.length) return "";
+  const c = v.game.champion || {};
+  const rn = { silver: "白銀", gold: "黃金", prismatic: "稜鏡" }[a.rarity] || "";
+  // 放在卡片旁邊的空位：右邊放得下就放右邊，不行放左邊；
+  // 兩邊都放不下（場地特性給 4 個選項時）就改成窄版塞進比較寬的那一邊，連窄版都放不下就不顯示，不蓋住卡片
+  const px = innerHeight / 1200, M = 22 * px, M2 = 10 * px;
+  const xs = a.slots.filter(Boolean).map(s => s.cx * scale), ring = RING.w * H * scale, pad = 14 * px;   // 卡片外圈的光環也要讓開
+  const gapR = innerWidth - (Math.max(...xs) + (RING.dx + RING.w) * H * scale + pad), gapL = Math.min(...xs) + RING.dx * H * scale - pad;
+  const fullW = 330 * px;
+  let cls = "", style = "";
+  if (gapR >= fullW + M) cls = "";
+  else if (gapL >= fullW + M) cls = "on-left";
+  else {
+    const right = gapR >= gapL, gap = right ? gapR : gapL, w = gap - M2 * 2;
+    if (w < 110 * px) return "";
+    cls = `narrow ${right ? "" : "on-left"}`;
+    style = `width:${w}px;${right ? `right:${M2}px` : `left:${M2}px`}`;
+  }
+  return `<div class="ov side fade ${cls}" style="${style}"><div class="hd">${c.icon ? `<img src="${c.icon}" alt="">` : ""}<div><div class="t">${esc(c.name || "")} · ${rn}海克斯</div><div class="s">${esc(v.data.patch)} · 組合優先，其次依選取率</div></div></div>
+    <div class="tabs"><span class="on">海克斯</span></div>
+    <div class="filter r-${a.rarity}"><span>稀有度</span><span class="chip on">${rn}</span></div>
+    <div class="list">${a.side.map(r => `<div class="li r-${r.rarity}${tm(r)} ${r.offer ? "offer" : ""} ${r.gone ? "gone" : ""}"><img src="${r.icon}" alt="">
+      <div class="n"><span class="nm">${an(r)}</span><small>${r.comboLabel ? esc(r.comboLabel) : "選取率"}${r.offer ? '<span class="tag">· 在選項中</span>' : ""}${r.gone ? '<span class="tag">· 本局已出現</span>' : ""}</small></div>
+      <div class="w num">${esc(r.tier)}</div></div>`).join("")}</div>
+    <div class="ft">Data: arammayhem.com（CC BY 4.0）· 不顯示勝率</div></div>`;
+}
+
+// 載入畫面：每個人的卡片上放近期戰績。卡片幾何實測 2560x1600：
+// 卡寬 378、間距 438、上排 y=101、下排 y=877、卡高 680；整排水平置中（偏左 5.5）、依高度縮放
+const LOAD = { w: 378, pitch: 438, dx: -5.5, rows: [101, 877], nameTop: 498 };
+function roster(v) {
+  const r = v.roster;
+  const W = innerWidth, H = innerHeight, u = Math.min(H / 1600, W / 2560), y0 = H / 2 - 800 * u;
+  return `<div class="rs-stage" style="--u:${u}px">` + r.teams.map((t, ti) => t.map((p, i) => {
+    const x = W / 2 + (LOAD.dx - (t.length - 1) / 2 * LOAD.pitch - LOAD.w / 2 + i * LOAD.pitch) * u;
+    const y = y0 + (LOAD.rows[ti] + LOAD.nameTop) * u;
+    return `<div class="ov rs-card fade${p.me ? " rs-me" : ""}" style="left:${x + 12 * u}px;top:${y}px;width:${(LOAD.w - 24) * u}px">${Prism.rsCard(p, { champ: true })}</div>`;
+  }).join("")).join("") + `</div>`;
+}
+
+function mini(v) {
+  const g = v.game, a = v.augments;
+  if (!g.mayhem) return "";
+  const picks = (a && a.picks) || [];
+  const levels = ["開局", "7 級", "11 級", "15 級"];
+  let augs = picks.map(p => p.icon ? `<img class="r-${p.rarity}${tm(p)}" src="${p.icon}" alt="${esc(p.name)}" title="${esc(p.name)}">` : `<div class="empty">？</div>`).join("");
+  for (let i = picks.length; i < 4; i++) augs += `<div class="empty">${levels[i]}</div>`;
+  return `<div class="ov mini fade"><div class="sec"><div class="lbl">海克斯 · ${picks.length} / 4</div><div class="augs">${augs}</div></div></div>`;
+}
+
+// 右側清單放不下時，從最後面拿掉整列（先拿「不在選項中」的），不要留下被切一半的列
+function fitSide() {
+  const list = document.querySelector(".side .list");
+  if (!list) return;
+  [...list.children].forEach(r => r.style.display = "");     // 字型／風格樣式晚到時尺寸會變：每次都從頭算
+  const fits = () => list.scrollHeight <= list.clientHeight + 1;
+  for (let guard = 0; guard < 40 && !fits(); guard++) {
+    const rows = [...list.children].filter(r => r.style.display !== "none");
+    const drop = rows.reverse().find(r => !r.classList.contains("offer")) || rows[0];
+    if (!drop) break;
+    drop.style.display = "none";
+  }
+}
+// 卡片上方的資訊框：英雄名字長、或風格字比較寬時內容會超出 —— 依序拿掉「vs 平均」「/ 總數」，不要被切掉
+function fitCards() {
+  // 只量文字（風格的斜角、貼紙等裝飾本來就會凸出去，不算）
+  const over = co => {
+    const r = co.getBoundingClientRect().right;
+    return [...co.querySelectorAll(".rank, .rank > *, .v, .delta")].some(e => e.getBoundingClientRect().right > r + 1);
+  };
+  document.querySelectorAll(".card-ov .co").forEach(co => {
+    co.classList.remove("cut1", "cut2", "cut3");
+    for (const c of ["cut1", "cut2", "cut3"]) if (over(co)) co.classList.add(c);
+  });
+}
+const fitAll = () => { fitSide(); fitCards(); };
+document.fonts.ready.then(fitCards);
+document.addEventListener("load", e => { if (e.target.tagName === "LINK") fitCards(); }, true);
+addEventListener("resize", () => { fitCards(); if (lastKey === "loading" && Prism.view) { lastH = null; render(Prism.view); } });
+document.fonts.ready.then(fitSide);
+document.addEventListener("load", e => { if (e.target.tagName === "LINK") fitSide(); }, true);   // 風格樣式表載入完成
+
+function render(v) {
+  const s = v.settings, g = v.game, a = v.augments;
+  let h = "";
+  const loading = v.roster && v.roster.stage === "loading";
+  if (loading) {
+    h += roster(v);
+  } else if (g) {
+    const frame = (a && a.frame) || { w: innerWidth, h: innerHeight };
+    const scale = innerHeight / frame.h, H = frame.h;
+    const choosing = a && a.offers && a.offers.some(Boolean);
+    if (choosing) {
+      if (s.overlayCards) h += cards(v, a, scale, H);
+      if (s.overlaySide) h += side(v, a, scale, H, frame.w);
+    } else if (s.overlayMini) {
+      h += mini(v);
+    }
+  }
+  // 只有「畫面種類」改變時才播淡入動畫；同一種畫面只更新內容
+  const mode = loading ? "loading" : !g ? "none" : (a && a.offers && a.offers.some(Boolean)) ? "pick:" + a.offers.map(o => o && o.id).join(",") : "mini";
+  if (mode === lastKey) h = h.replace(/ fade/g, "");
+  if (DEMO) document.body.style.background = `#000 url(_test/${mode === "loading" ? "loading" : mode.startsWith("pick") ? (a.offers.length > 3 ? "ingame_cards4" : "ingame_cards") : "ingame_hud"}.jpg) center/cover no-repeat`;
+  if (lastH !== h) { stage.innerHTML = h; lastH = h; fitAll(); setTimeout(fitAll, 300); }
+  lastKey = mode;
+}
+Prism.on(render);
+Prism.connect("overlay");
+</script>
+</body>
+</html>

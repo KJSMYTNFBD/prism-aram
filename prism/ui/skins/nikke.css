@@ -1,0 +1,219 @@
+/* 勝利女神：妮姬 — 深藍黑科技底、青藍發光、白色半透明圓角面板＋藍色漸層表頭、深灰「Go」膠囊、SSR 金紫 */
+[data-dir=nikke] .prod{
+  --bg:#08111e;--panel:#0f1b2c;--panel2:#16263b;--line:rgba(56,200,255,.42);--line2:rgba(150,190,235,.15);
+  --ink:#eef6ff;--mute:#8aa0ba;--accent:#38c8ff;--accent-ink:#04121f;--good:#4fe0a0;--bad:#ff5f6d;
+  --gold:#ffc73a;--silver:#a9bfd4;--prism:#c77dff;
+  --font-body:"Noto Sans TC",system-ui,sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans TC",sans-serif;
+  --font-disp:"Oswald","Noto Sans TC",sans-serif;
+  --cy:#38c8ff;--blue:#1f86ff;
+  --hdr:linear-gradient(100deg,#1767e8 0%,#1f8cff 45%,#36b9ff 100%);
+  --hdr-tex:repeating-linear-gradient(120deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px);
+  --ssr:linear-gradient(135deg,#ffe08a,#ffb648 40%,#d77dff 75%,#9b6bff);
+  --white:rgba(241,246,251,.96);--wink:#0f1a2a;--wmute:#5b6b80;--wline:#d3dce7;
+  --pill:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 3px,transparent 3px 7px),linear-gradient(180deg,#3a3f48,#262a31);
+}
+/* 白色面板裡改用深色字 */
+[data-dir=nikke] :is(.lead,.upnext,.rows,.pop,.co,.side .list,.side .filter,.side .ft,.mini,.fact){
+  --ink:#0f1a2a;--mute:#5b6b80;--line:#c9d4e1;--line2:#dfe6ee;--panel:#f4f7fb;--panel2:#e5ecf4;--gold:#c98a00;--good:#0f9e63;--bad:#e0384b;--silver:#6f8296;--prism:#9b57e8}
+
+/* ================================================================ 主視窗 */
+[data-dir=nikke] .shell{--fill:linear-gradient(100deg,#1f86ff,#38c8ff);--fill-ink:#fff;--rad:8px;--rad-s:6px;--edge:1px solid var(--line2);--sec-gap:20px;--card:var(--white);
+  background:
+    radial-gradient(circle,rgba(56,200,255,.13) 1px,transparent 1.4px) 0 0/18px 18px,
+    radial-gradient(closest-side,transparent 86%,rgba(56,200,255,.13) 87% 88%,transparent 89% 94%,rgba(56,200,255,.07) 95% 96%,transparent 97%) 100% -60px/320px 320px no-repeat,
+    radial-gradient(70% 35% at 80% 0,rgba(56,200,255,.2),transparent 70%),
+    radial-gradient(60% 40% at 0 100%,rgba(31,134,255,.14),transparent 70%),
+    linear-gradient(180deg,#0b1626,#07101c 55%,#060d17)}
+[data-dir=nikke] .top{padding:13px 14px 10px}
+[data-dir=nikke] .mark{width:22px;height:22px;background:linear-gradient(150deg,#9be7ff,#38c8ff 45%,#1f6dff)}
+[data-dir=nikke] .brand{font-weight:700;font-size:19px;letter-spacing:.08em;text-shadow:0 0 12px rgba(56,200,255,.45)}
+[data-dir=nikke] .patch{border:1px solid rgba(56,200,255,.4);color:#bfe9ff;background:rgba(56,200,255,.08);font-family:var(--font-num);font-weight:600;font-size:12.5px;letter-spacing:.06em}
+[data-dir=nikke] .ibtn{border-radius:6px;background:rgba(18,32,52,.85);border:1px solid rgba(180,215,250,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+[data-dir=nikke] .ibtn:hover,[data-dir=nikke] .ibtn[aria-expanded=true]{border-color:var(--cy);box-shadow:0 0 0 1px rgba(56,200,255,.3),0 0 12px rgba(56,200,255,.35)}
+
+/* 分頁：藍色漸層選中＋青光 */
+[data-dir=nikke] .seg{background:rgba(10,22,38,.85);border:1px solid rgba(180,215,250,.14);border-radius:8px;padding:3px}
+[data-dir=nikke] .seg button{border-radius:6px;padding:5px 18px;letter-spacing:.08em}
+[data-dir=nikke] .seg button[aria-selected=true]{background:var(--hdr-tex),var(--hdr);color:#fff;box-shadow:0 0 12px rgba(56,200,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+[data-dir=nikke] .state{font-size:12px}
+[data-dir=nikke] .state .lamp{background:#5b6b80}
+[data-dir=nikke] .state.live .lamp{background:var(--cy);box-shadow:0 0 0 3px rgba(56,200,255,.22),0 0 8px var(--cy)}
+
+/* 段落標題：▌ DAILY MISSION 式 */
+[data-dir=nikke] .sec-h{align-items:center;gap:8px;margin-bottom:9px}
+[data-dir=nikke] .sec-h b{display:flex;align-items:center;gap:8px;font-family:var(--font-disp);font-weight:700;font-size:15px;letter-spacing:.08em;color:#fff}
+[data-dir=nikke] .sec-h b::before{content:"";width:3px;height:16px;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+[data-dir=nikke] .sec-h .r{font-family:var(--font-num);font-weight:600;font-size:12px;letter-spacing:.06em;color:#cfe6ff;background:rgba(4,12,22,.9);border:1px solid rgba(180,215,250,.16);border-left:2px solid var(--cy);padding:1px 8px;border-radius:3px}
+
+/* 主角卡：白色半透明圓角面板 */
+[data-dir=nikke] .lead{border:0;border-radius:8px;padding:13px 13px 13px 16px;overflow:hidden;color:var(--ink);
+  background:linear-gradient(90deg,#1f86ff,#38c8ff) 0 0/4px 100% no-repeat,
+    linear-gradient(115deg,transparent 58%,rgba(56,200,255,.1) 58% 70%,transparent 70%),var(--white);
+  box-shadow:0 10px 28px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.5)}
+[data-dir=nikke] .lead::after{content:"COMBAT DATA";position:absolute;right:10px;top:5px;font:600 9px/1 "Oswald",sans-serif;letter-spacing:.22em;color:#1f86ff;opacity:.75}
+[data-dir=nikke] .lead .face{border-radius:6px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(31,134,255,.55)}
+[data-dir=nikke] .lead .ttl{font-weight:900;font-size:21px;color:#0b1626}
+[data-dir=nikke] .lead .info{color:var(--mute)}
+[data-dir=nikke] .big .v{font-weight:700;font-size:30px;line-height:1;color:#0b1626}
+[data-dir=nikke] .big .v.gold-v{color:#c98a00}
+[data-dir=nikke] .big .k{font-weight:700;letter-spacing:.08em}
+[data-dir=nikke] .grade{border-radius:4px;background:var(--hdr);color:#fff;font-family:var(--font-num);font-size:14px;box-shadow:0 0 8px rgba(31,134,255,.4)}
+
+/* 海克斯格：SSR 金紫框 */
+[data-dir=nikke] .aug .ic{width:48px;height:48px;border-radius:8px;padding:2px;background:linear-gradient(#0e1a2b,#0e1a2b) padding-box,linear-gradient(var(--rar,#3a4a60),var(--rar,#3a4a60)) border-box;border:2px solid transparent;box-shadow:0 0 10px -2px var(--rar,transparent)}
+[data-dir=nikke] .aug.r-prismatic .ic{background:linear-gradient(#0e1a2b,#0e1a2b) padding-box,var(--ssr) border-box;box-shadow:0 0 12px -1px rgba(215,125,255,.55)}
+[data-dir=nikke] .aug .ic img{border-radius:5px}
+[data-dir=nikke] .aug .t{font-weight:700;font-size:11.5px}
+[data-dir=nikke] .aug.empty .ic{border:1.5px dashed rgba(56,200,255,.35);background:rgba(56,200,255,.04);box-shadow:none;font-family:var(--font-num);font-weight:600;font-size:12px;color:#8fb3d6}
+
+/* 裝備 */
+[data-dir=nikke] .gear .s{border-radius:6px;background:rgba(14,27,44,.9);border:1px solid rgba(180,215,250,.14);box-shadow:inset 0 0 12px rgba(56,200,255,.06)}
+[data-dir=nikke] .upnext{border:0;border-radius:8px;color:var(--ink);background:var(--white);box-shadow:0 8px 24px -12px rgba(0,0,0,.6);padding:10px 10px 10px 12px}
+[data-dir=nikke] .upnext img{border-radius:6px}
+[data-dir=nikke] .upnext .n{font-weight:900;color:#0b1626}
+[data-dir=nikke] .meter{height:5px;background:#d7dfe9;border-radius:9px}
+[data-dir=nikke] .meter i{background:linear-gradient(90deg,#1f86ff,#38c8ff);box-shadow:0 0 6px rgba(56,200,255,.7)}
+[data-dir=nikke] .upnext .gap{background:var(--pill);color:#d5dde7;border-radius:5px;padding:5px 10px;font-size:11.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+[data-dir=nikke] .upnext .gap b{color:#fff;font-size:15px;font-weight:700}
+
+/* 選角 */
+[data-dir=nikke] .bench .b{border-radius:8px;font-weight:700}
+[data-dir=nikke] .bench .b img{border-radius:6px;box-shadow:0 0 0 1px rgba(180,215,250,.25)}
+[data-dir=nikke] .bench .b .w{font-size:14px}
+[data-dir=nikke] .bench .b.up{background:linear-gradient(180deg,rgba(56,200,255,.18),rgba(56,200,255,.04));border-color:var(--cy);box-shadow:0 0 14px rgba(56,200,255,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+[data-dir=nikke] .bench .b.up .w{color:var(--good)}
+[data-dir=nikke] .note{background:rgba(4,12,22,.75);border:1px solid rgba(180,215,250,.14);border-left:2px solid var(--cy);border-radius:4px;padding:7px 10px}
+[data-dir=nikke] .note b{color:var(--cy)}
+
+/* 空狀態 */
+[data-dir=nikke] .empty-st .glyph{width:50px;height:50px;clip-path:none;border-radius:50%;margin-bottom:16px;
+  background:radial-gradient(circle,#38c8ff 0 5px,transparent 6px),radial-gradient(circle,transparent 0 14px,rgba(56,200,255,.85) 15px 16.5px,transparent 17.5px),
+    conic-gradient(from 0deg,rgba(56,200,255,.7) 0 20deg,transparent 20deg 70deg,rgba(56,200,255,.7) 70deg 110deg,transparent 110deg 160deg,rgba(56,200,255,.7) 160deg 200deg,transparent 200deg 250deg,rgba(56,200,255,.7) 250deg 290deg,transparent 290deg 340deg,rgba(56,200,255,.7) 340deg);
+  -webkit-mask:radial-gradient(circle,#000 0 17.5px,transparent 18px 21px,#000 21.5px 24px,transparent 24.5px);mask:radial-gradient(circle,#000 0 17.5px,transparent 18px 21px,#000 21.5px 24px,transparent 24.5px);
+  filter:drop-shadow(0 0 6px rgba(56,200,255,.7))}
+[data-dir=nikke] .empty-st .glyph::after{content:none}
+[data-dir=nikke] .empty-st h2{font-weight:900;font-size:20px;letter-spacing:.04em}
+[data-dir=nikke] .empty-st h2::before{content:"STAND BY";display:block;font:700 11px/1 "Oswald",sans-serif;letter-spacing:.3em;color:var(--cy);margin-bottom:7px;text-shadow:0 0 8px rgba(56,200,255,.6)}
+[data-dir=nikke] .fact{border-radius:6px;border:0;background:var(--white);color:var(--ink)}
+[data-dir=nikke] .fact b{font-family:var(--font-num);font-size:15px}
+
+/* 英雄頁：白色任務清單＋深灰 Go 膠囊 */
+[data-dir=nikke] .crumb{font-weight:700;color:var(--cy);letter-spacing:.04em}
+[data-dir=nikke] .crumb:hover{color:#fff;text-shadow:0 0 8px var(--cy)}
+[data-dir=nikke] .search{height:38px;border-radius:6px;background:rgba(10,22,38,.9);border:1px solid rgba(180,215,250,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+[data-dir=nikke] .search:focus{border-color:var(--cy);box-shadow:0 0 0 1px rgba(56,200,255,.35),0 0 14px rgba(56,200,255,.3)}
+[data-dir=nikke] .cg img{border-radius:8px;box-shadow:0 0 0 1px rgba(180,215,250,.22)}
+[data-dir=nikke] .cg button:hover img{box-shadow:0 0 0 2px var(--cy),0 0 12px rgba(56,200,255,.6)}
+[data-dir=nikke] .rows{border:0;border-radius:8px;background:var(--white);color:var(--ink);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);padding:3px 0}
+[data-dir=nikke] .rw{padding:6px 10px}
+[data-dir=nikke] .rw+.rw,[data-dir=nikke] .combo+.combo,[data-dir=nikke] .blog+.blog{border-top:1px solid #dfe6ee}
+[data-dir=nikke] .rw > span:nth-child(2){font-weight:700}
+[data-dir=nikke] .rw img{border-radius:6px;box-shadow:0 0 0 2px var(--rar,transparent)}
+[data-dir=nikke] .rw.r-prismatic img{box-shadow:0 0 0 2px #c77dff,0 0 0 3px #ffc73a}
+[data-dir=nikke] .rw .g{font-family:var(--font-num);font-size:12.5px;font-weight:600}
+[data-dir=nikke] .rw .w,[data-dir=nikke] .combo .w:not(:empty){font-weight:700;font-size:15px;color:#fff;background:var(--pill);border-radius:4px;padding:1px 8px;min-width:58px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+[data-dir=nikke] .rw:first-child .w{background:var(--hdr-tex),var(--hdr);box-shadow:0 0 8px rgba(31,134,255,.45)}
+[data-dir=nikke] .combo .ic img{border-radius:6px;box-shadow:0 0 0 2px #f1f6fb}
+[data-dir=nikke] .combo > span:nth-child(2){font-weight:600}
+[data-dir=nikke] .path img{border-radius:6px;box-shadow:0 0 0 1px rgba(180,215,250,.25)}
+[data-dir=nikke] .path .ar{color:var(--cy);font-weight:900;text-shadow:0 0 6px var(--cy)}
+[data-dir=nikke] .keys span{border-radius:4px;background:rgba(20,36,58,.95);color:#8fa6c0;box-shadow:inset 0 0 0 1px rgba(180,215,250,.1);font-family:var(--font-num);font-size:13px}
+[data-dir=nikke] .keys span.Q{background:var(--hdr);color:#fff;box-shadow:0 0 6px rgba(56,200,255,.45)}
+[data-dir=nikke] .keys span.R{background:rgba(255,199,58,.1);box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
+[data-dir=nikke] .blog{color:var(--ink);font-weight:500}
+[data-dir=nikke] .blog::before{content:"▶";font-size:8px;color:#1f86ff;margin-right:7px;vertical-align:2px}
+[data-dir=nikke] .blog:hover{background:#e3effb}
+
+/* 底列 */
+[data-dir=nikke] .foot{background:linear-gradient(180deg,rgba(14,26,44,.96),rgba(8,16,28,.98));border-top:1px solid rgba(56,200,255,.25);box-shadow:0 -1px 12px rgba(56,200,255,.08)}
+[data-dir=nikke] .foot .tx b{font-weight:700}
+[data-dir=nikke] .sw{background:#2a3445;box-shadow:inset 0 0 0 1px rgba(180,215,250,.15)}
+[data-dir=nikke] .sw::after{background:#c6d2df}
+[data-dir=nikke] .sw[aria-checked=true]{background:linear-gradient(90deg,#1f86ff,#38c8ff);box-shadow:0 0 10px rgba(56,200,255,.5)}
+[data-dir=nikke] .sw[aria-checked=true]::after{background:#fff}
+
+/* 彈出選單：白色本體＋藍色表頭（任務視窗） */
+[data-dir=nikke] .pop{border:0;border-radius:8px;overflow:hidden;background:#f3f7fb;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.4),0 0 24px rgba(56,200,255,.18)}
+[data-dir=nikke] #themeMenu{overflow-y:auto}
+[data-dir=nikke] .pop-h{position:relative;color:#fff;background:var(--hdr-tex),var(--hdr);padding:12px 14px 11px;margin-bottom:8px;align-items:center;font-family:var(--font-disp);letter-spacing:.1em;font-size:14px}
+[data-dir=nikke] .pop-h small{color:rgba(255,255,255,.85);font-family:var(--font-body);letter-spacing:0}
+[data-dir=nikke] .grp{display:flex;align-items:center;gap:7px;color:#0f1a2a;font-size:11.5px;letter-spacing:.06em}
+[data-dir=nikke] .grp::before{content:"";width:3px;height:12px;background:#1f86ff}
+[data-dir=nikke] .th{border-radius:5px}
+[data-dir=nikke] .th:hover,[data-dir=nikke] .th:focus-visible{background:#e3ecf6;border-color:#cbd8e6}
+[data-dir=nikke] .th[aria-checked=true]{border-color:#1f86ff;background:#e1f1ff;box-shadow:inset 3px 0 0 #1f86ff}
+[data-dir=nikke] .th .ck{color:#1f86ff}
+[data-dir=nikke] .th .dots i{box-shadow:0 0 0 1.5px #f3f7fb,0 0 0 2.5px rgba(15,26,42,.2)}
+[data-dir=nikke] .pv-big{border-radius:6px;border:0;box-shadow:0 0 0 1px #cbd8e6}
+[data-dir=nikke] .pv-mode button[aria-selected=true]{background:var(--hdr);color:#fff}
+[data-dir=nikke] .row-sw:hover{background:#e3ecf6}
+[data-dir=nikke] .row-sw .tx{font-weight:700}
+[data-dir=nikke] .row-sw .tx small{font-weight:400}
+[data-dir=nikke] .row-sw .go{border-radius:5px;background:var(--pill);color:#fff;padding:4px 14px}
+[data-dir=nikke] .pop .sw{background:#c9d4e1;box-shadow:none}
+[data-dir=nikke] .pop .sw::after{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+[data-dir=nikke] .pop .sw[aria-checked=true]{background:linear-gradient(90deg,#1f86ff,#38c8ff);box-shadow:0 0 8px rgba(56,200,255,.45)}
+[data-dir=nikke] .pop .div{background:#dfe6ee}
+
+/* ================================================================ 選海克斯：卡片結論（白色面板） */
+[data-dir=nikke] .co{border-radius:calc(var(--px)*8);padding:calc(var(--px)*9) calc(var(--px)*12) calc(var(--px)*9) calc(var(--px)*9);color:var(--ink);
+  background:linear-gradient(90deg,#1f86ff,#38c8ff) 0 0/100% calc(var(--px)*3) no-repeat,var(--white);
+  box-shadow:0 calc(var(--px)*8) calc(var(--px)*22) rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.55)}
+[data-dir=nikke] .co .tier{width:calc(var(--px)*52);height:calc(var(--px)*52);display:grid;place-items:center;border-radius:calc(var(--px)*6);font-family:var(--font-disp);font-weight:700;font-size:calc(var(--px)*36);color:#fff;
+  background:var(--hdr-tex),linear-gradient(160deg,#3b4452,#1e232b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+[data-dir=nikke] .co .k{color:var(--mute);font-weight:500}
+[data-dir=nikke] .co .v{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*32);line-height:1.05;color:#0b1626}
+[data-dir=nikke] .co .rank{font-family:var(--font-num)}
+[data-dir=nikke] .co .rank .num:not(.delta){font-size:calc(var(--px)*20);color:#0b1626}
+[data-dir=nikke] .co .delta{font-weight:700;font-size:calc(var(--px)*14)}
+[data-dir=nikke] .co.best{background:linear-gradient(90deg,#ffd76a,#ffb648 40%,#d77dff 75%,#9b6bff) 0 0/100% calc(var(--px)*4) no-repeat,
+    linear-gradient(115deg,transparent 55%,rgba(56,200,255,.12) 55% 68%,transparent 68%),#fff;
+  box-shadow:0 0 0 calc(var(--px)*2) #38c8ff,0 0 calc(var(--px)*22) rgba(56,200,255,.75),0 calc(var(--px)*8) calc(var(--px)*22) rgba(0,0,0,.5)}
+[data-dir=nikke] .co.best .tier{background:var(--ssr);color:#fff;text-shadow:0 1px 3px rgba(80,30,120,.6);box-shadow:0 0 calc(var(--px)*10) rgba(215,125,255,.6)}
+[data-dir=nikke] .co .pick-tag{margin-left:calc(var(--px)*8);padding:0 calc(var(--px)*8);border-radius:calc(var(--px)*3);background:var(--hdr);color:#fff;font-weight:700;font-size:calc(var(--px)*12);line-height:1.55;vertical-align:middle;letter-spacing:.08em}
+/* 推薦卡：青光圓角框＋兩側 ››› 指向 */
+[data-dir=nikke] .card-ring.best{border-radius:calc(var(--px)*16);border:calc(var(--px)*3) solid #38c8ff;
+  box-shadow:0 0 calc(var(--px)*26) rgba(56,200,255,.85),inset 0 0 calc(var(--px)*20) rgba(56,200,255,.45),inset 0 0 0 calc(var(--px)*2) rgba(255,255,255,.6)}
+[data-dir=nikke] .card-ring.best::before,[data-dir=nikke] .card-ring.best::after{content:"›››";position:absolute;top:50%;transform:translateY(-50%);
+  font:900 calc(var(--px)*34)/1 "Oswald",sans-serif;letter-spacing:calc(var(--px)*-4);color:#38c8ff;text-shadow:0 0 calc(var(--px)*10) #38c8ff}
+[data-dir=nikke] .card-ring.best::before{left:calc(var(--px)*-46)}
+[data-dir=nikke] .card-ring.best::after{content:"‹‹‹";right:calc(var(--px)*-46)}
+
+/* ================================================================ 右側排名：藍色表頭＋白色清單 */
+[data-dir=nikke] .side{border-radius:calc(var(--px)*8);background:var(--white);color:var(--ink);box-shadow:0 calc(var(--px)*12) calc(var(--px)*34) rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.5)}
+[data-dir=nikke] .side .hd{color:#fff;background:var(--hdr-tex),var(--hdr);padding:calc(var(--px)*12) calc(var(--px)*14) calc(var(--px)*8)}
+[data-dir=nikke] .side .hd img{border-radius:calc(var(--px)*6);box-shadow:0 0 0 calc(var(--px)*2) rgba(255,255,255,.85)}
+[data-dir=nikke] .side .hd .t{font-weight:900;font-size:calc(var(--px)*17);text-shadow:0 1px 2px rgba(0,40,120,.35)}
+[data-dir=nikke] .side .hd .s{color:rgba(255,255,255,.85);font-family:var(--font-num);font-size:calc(var(--px)*13);letter-spacing:.04em}
+[data-dir=nikke] .tabs{background:var(--hdr-tex),linear-gradient(100deg,#1767e8,#1f8cff 45%,#36b9ff);padding:0 calc(var(--px)*14);gap:calc(var(--px)*8)}
+[data-dir=nikke] .tabs span{color:rgba(255,255,255,.7);padding:calc(var(--px)*6) calc(var(--px)*6) calc(var(--px)*7);font-weight:700}
+[data-dir=nikke] .tabs span.on{color:#fff;box-shadow:inset 0 calc(var(--px)*-3) 0 #fff}
+[data-dir=nikke] .filter{color:var(--mute);font-weight:700;border-bottom:1px solid #dfe6ee}
+[data-dir=nikke] .filter .chip{border-radius:calc(var(--px)*4);border:1px solid #c9d4e1;color:var(--ink);font-weight:700}
+[data-dir=nikke] .filter .chip.on{border-color:var(--rar,#1f86ff);background:color-mix(in srgb,var(--rar,#1f86ff) 18%,#fff);color:#0f1a2a}
+[data-dir=nikke] .list{padding:calc(var(--px)*4) calc(var(--px)*8) calc(var(--px)*8);color:var(--ink)}
+[data-dir=nikke] .li{border-bottom:1px solid #e3e9f0;border-radius:calc(var(--px)*4)}
+[data-dir=nikke] .li img{border-radius:calc(var(--px)*6);box-shadow:0 0 0 calc(var(--px)*2) var(--rar)}
+[data-dir=nikke] .li .n{font-weight:700}
+[data-dir=nikke] .li .n small{font-family:var(--font-num);font-weight:600;font-size:calc(var(--px)*12)}
+[data-dir=nikke] .li .w{font-family:var(--font-num);font-weight:700;font-size:calc(var(--px)*17);color:#0b1626}
+[data-dir=nikke] .li.offer{background:linear-gradient(90deg,rgba(56,200,255,.28),rgba(56,200,255,.08));box-shadow:inset calc(var(--px)*4) 0 0 #1f86ff}
+[data-dir=nikke] .li .tag{color:#1f86ff}
+[data-dir=nikke] .side .ft{border-top:1px solid #dfe6ee;color:var(--mute);background:#e9eff6}
+
+/* ================================================================ 對局小浮窗 */
+[data-dir=nikke] .mini{border-radius:calc(var(--px)*8);overflow:hidden;color:var(--ink);background:linear-gradient(90deg,#1f86ff,#38c8ff) 0 0/100% calc(var(--px)*3) no-repeat,var(--white);
+  box-shadow:0 calc(var(--px)*8) calc(var(--px)*24) rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.5)}
+[data-dir=nikke] .mini .sec+.sec{border-top:1px solid #dfe6ee}
+[data-dir=nikke] .mini .lbl{display:flex;align-items:center;gap:calc(var(--px)*6);font-family:var(--font-disp);font-weight:700;font-size:calc(var(--px)*13);color:#0b1626;letter-spacing:.08em}
+[data-dir=nikke] .mini .lbl::before{content:"";width:calc(var(--px)*3);height:calc(var(--px)*13);background:#1f86ff}
+[data-dir=nikke] .mini .augs img,[data-dir=nikke] .mini .augs .empty{border-radius:calc(var(--px)*6)}
+[data-dir=nikke] .mini .augs img{box-shadow:0 0 0 calc(var(--px)*2) var(--rar,#c9d4e1)}
+[data-dir=nikke] .mini .augs img.r-prismatic{box-shadow:0 0 0 calc(var(--px)*2) #c77dff,0 0 0 calc(var(--px)*3.5) #ffc73a}
+[data-dir=nikke] .mini .augs .empty{background:#e6edf5;box-shadow:inset 0 0 0 1px #c9d4e1;color:#5b6b80;font-weight:700}
+[data-dir=nikke] .mini .next img{border-radius:calc(var(--px)*6)}
+[data-dir=nikke] .mini .next b{font-weight:900;color:#0b1626}
+[data-dir=nikke] .mini .next .num{font-family:var(--font-num);font-weight:600;color:var(--mute)}
+[data-dir=nikke] .bar{height:calc(var(--px)*6);border-radius:9px;background:#d3dce7}
+[data-dir=nikke] .bar i{border-radius:9px;background:linear-gradient(90deg,#1f86ff,#38c8ff);box-shadow:0 0 calc(var(--px)*6) rgba(56,200,255,.7)}

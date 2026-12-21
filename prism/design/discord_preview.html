@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Discord 狀態模擬</title>
+<style>
+/* 模擬 Discord 深色主題的個人檔案卡片，內容是稜鏡實際送出的欄位 */
+body{margin:0;background:#1a1a1e;font-family:"gg sans","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#dbdee1;padding:24px;display:flex;gap:28px;align-items:flex-start}
+.cap{font-size:13px;color:#949ba4;margin:0 0 8px}
+.pop{width:300px;background:#232428;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.banner{height:60px;background:#3b4a7a}
+.av{width:80px;height:80px;border-radius:50%;background:#5865f2 center/cover;border:6px solid #232428;margin:-46px 0 0 16px;position:relative}
+.av::after{content:"";position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:#23a55a;border:4px solid #232428}
+.who{padding:6px 16px 12px}
+.who b{font-size:20px;color:#f2f3f5}
+.who div{font-size:13px;color:#b5bac1}
+.act{margin:0 12px 14px;background:#2b2d31;border-radius:8px;padding:12px}
+.act .h{font-size:12px;font-weight:700;color:#dbdee1;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:center}
+.img{position:relative;flex:none}
+.img .L{width:64px;height:64px;border-radius:8px;display:block}
+.img .S{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;border:3px solid #2b2d31;background:#111}
+.tx{min-width:0;font-size:13px;line-height:1.35}
+.tx .n{font-weight:700;color:#f2f3f5;font-size:14px}
+.tx div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dbdee1}
+.tx .t{color:#23a55a;font-size:12px;margin-top:2px}
+.tip{margin-top:10px;font-size:12px;color:#949ba4;line-height:1.5}
+.tip b{color:#dbdee1;font-weight:600}
+.list{width:250px;background:#2b2d31;border-radius:8px;padding:8px}
+.mem{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:4px;background:#35373c}
+.mem .a{width:32px;height:32px;border-radius:50%;background:#5865f2;flex:none}
+.mem b{display:block;font-size:14px;color:#f2f3f5;font-weight:600}
+.mem span{font-size:12px;color:#b5bac1}
+</style>
+</head>
+<body>
+<div>
+  <p class="cap">① 點自己頭像看到的個人檔案（模擬）</p>
+  <div class="pop">
+    <div class="banner"></div><div class="av"></div>
+    <div class="who"><b>你的名字</b><div>your_name</div></div>
+    <div class="act">
+      <div class="h">正在玩</div>
+      <div class="row">
+        <div class="img"><img class="L" id="L" alt=""><img class="S" id="S" alt=""></div>
+        <div class="tx"><div class="n">海克斯大亂鬥</div><div id="d"></div><div id="s"></div><div class="t">🎮 13:20</div></div>
+      </div>
+      <div class="tip">滑鼠移到英雄頭像：<b id="lt"></b><br>移到右下小圖：<b id="st"></b></div>
+    </div>
+  </div>
+</div>
+<div>
+  <p class="cap">② 伺服器成員清單裡的樣子（模擬）</p>
+  <div class="list"><div class="mem"><div class="a"></div><div><b>你的名字</b><span>正在玩 <b style="display:inline;font-size:12px">海克斯大亂鬥</b></span></div></div></div>
+</div>
+<script>
+const A = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+L.src = A.large_image; S.src = A.small_image || ""; d.textContent = A.details; s.textContent = A.state;
+lt.textContent = A.large_text; st.textContent = A.small_text || "（無）";
+</script>
+</body>
+</html>

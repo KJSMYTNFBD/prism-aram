@@ -1,0 +1,98 @@
+{
+ "ark": {
+  "css": "skins/ark.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Rajdhani:wght@500%3B700&display=swap"
+ },
+ "ba": {
+  "css": "skins/ba.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Chiron+GoRound+TC:wght@400%3B700%3B900&family=Rubik:wght@500%3B800&display=swap"
+ },
+ "endfield": {
+  "css": "skins/endfield.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Barlow:ital,wght@0,500%3B0,700%3B1,800&display=swap"
+ },
+ "gf2": {
+  "css": "skins/gf2.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Barlow:ital,wght@0,500%3B0,700%3B1,800&family=Barlow+Condensed:wght@600%3B800&display=swap"
+ },
+ "hsr": {
+  "css": "skins/hsr.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Outfit:wght@400%3B500%3B700&display=swap"
+ },
+ "limbus": {
+  "css": "skins/limbus.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Noto+Serif+TC:wght@600%3B900&family=Oswald:wght@500%3B700&display=swap"
+ },
+ "nikke": {
+  "css": "skins/nikke.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Barlow+Condensed:wght@600%3B800&family=Oswald:wght@500%3B700&display=swap"
+ },
+ "nte": {
+  "css": "skins/nte.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Rubik:wght@500%3B800&display=swap"
+ },
+ "p5r": {
+  "css": "skins/p5r.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Cactus+Classical+Serif&family=Chiron+GoRound+TC:wght@400%3B700%3B900&family=Dela+Gothic+One&family=LXGW+WenKai+TC:wght@400%3B700&family=Noto+Serif+TC:wght@600%3B900&display=swap"
+ },
+ "p5x": {
+  "css": "skins/p5x.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Montserrat:ital,wght@0,700%3B0,900%3B1,700%3B1,800%3B1,900&display=swap"
+ },
+ "pgr": {
+  "css": "skins/pgr.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Oswald:wght@500%3B700&display=swap"
+ },
+ "r1999": {
+  "css": "skins/r1999.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@600%3B900&family=Playfair+Display:ital,wght@0,700%3B0,900%3B1,700&display=swap"
+ },
+ "snow": {
+  "css": "skins/snow.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Titillium+Web:wght@400%3B700%3B900&display=swap"
+ },
+ "strinova": {
+  "css": "skins/strinova.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Barlow+Condensed:wght@600%3B800&family=Saira+Condensed:wght@600%3B800&family=Titillium+Web:wght@400%3B700%3B900&display=swap"
+ },
+ "ww": {
+  "css": "skins/ww.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Outfit:wght@400%3B500%3B700&display=swap"
+ },
+ "zzz": {
+  "css": "skins/zzz.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Montserrat:ital,wght@0,700%3B0,900%3B1,700%3B1,800%3B1,900&display=swap"
+ },
+ "a": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Noto+Serif+TC:wght@600%3B900&display=swap"
+ },
+ "b": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=JetBrains+Mono:wght@500%3B700%3B800&display=swap"
+ },
+ "c": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Noto+Serif+TC:wght@600%3B900&family=Barlow+Condensed:wght@600%3B800&display=swap"
+ },
+ "p1": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=JetBrains+Mono:wght@500%3B700%3B800&display=swap"
+ },
+ "p2": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=JetBrains+Mono:wght@500%3B700%3B800&display=swap"
+ },
+ "p3": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=JetBrains+Mono:wght@500%3B700%3B800&display=swap"
+ },
+ "z1": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Montserrat:ital,wght@0,700%3B0,900%3B1,700%3B1,800%3B1,900&family=Outfit:wght@400%3B500%3B700&display=swap"
+ },
+ "z2": {
+  "css": null,
+  "fonts": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400%3B500%3B700%3B900&family=Montserrat:ital,wght@0,700%3B0,900%3B1,700%3B1,800%3B1,900&family=Outfit:wght@400%3B500%3B700&display=swap"
+ }
+}
